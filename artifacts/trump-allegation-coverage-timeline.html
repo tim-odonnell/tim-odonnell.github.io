@@ -1,0 +1,3292 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><p style="margin:12px 16px;font:13px system-ui,sans-serif"><a href="./" style="color:inherit">← All artifacts</a></p>
+<title>Trump Allegation Coverage Timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a docket-style ledger. Filters, then one wide strip: dots stacked by month (coverage density), court events below the axis, and a Wikipedia attention band under that. Then events, how it moved online, a headline-versus-record check, the outlet map, the full source table and method notes. */
+:root{
+  --bg:#f3f4f2; --panel:#ffffff; --ink:#1c2321; --muted:#5b6662; --rule:#d5dad7; --axis:#8a9591;
+  --accent:#1f5f58;
+  --c-court:#2f4fa8; --c-news:#1f7a6d; --c-opinion:#b0601a; --c-factcheck:#7a3f96; --c-removed:#b3261e; --c-forum:#a3306b;
+  --band:#c9d3cf; --band-hi:#1f5f58;
+  --tip-bg:#ffffff; --tip-ink:#1c2321; --focus:#1f5f58; --warn:#8a4b00; --warn-bg:#fbf0dc;
+  --f-display:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121614; --panel:#1a201e; --ink:#e7ece9; --muted:#9ba7a2; --rule:#2c3532; --axis:#6c7874;
+  --accent:#6cc2b5;
+  --c-court:#8aa5f2; --c-news:#5cc4b2; --c-opinion:#e6a35f; --c-factcheck:#c79ae0; --c-removed:#f2827a; --c-forum:#e87bb1;
+  --band:#33403c; --band-hi:#6cc2b5;
+  --tip-bg:#212826; --tip-ink:#e7ece9; --focus:#6cc2b5; --warn:#f0c27a; --warn-bg:#3a2f1a; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#121614; --panel:#1a201e; --ink:#e7ece9; --muted:#9ba7a2; --rule:#2c3532; --axis:#6c7874;
+  --accent:#6cc2b5;
+  --c-court:#8aa5f2; --c-news:#5cc4b2; --c-opinion:#e6a35f; --c-factcheck:#c79ae0; --c-removed:#f2827a; --c-forum:#e87bb1;
+  --band:#33403c; --band-hi:#6cc2b5;
+  --tip-bg:#212826; --tip-ink:#e7ece9; --focus:#6cc2b5; --warn:#f0c27a; --warn-bg:#3a2f1a; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:28px 56px;display:grid;gap:28px}
+header{display:grid;gap:10px;max-width:74ch}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:650;font-size:clamp(28px,4.2vw,42px);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:650;font-size:22px;margin:0;text-wrap:balance}
+p{margin:0}
+.lede{color:var(--muted);font-size:16px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.stats b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.controls{display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .label{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);min-width:76px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 11px;font:500 13px/1.2 var(--f-body);cursor:pointer}
+.chip[aria-pressed="false"]{opacity:.45;background:transparent}
+.chip:focus-visible,.dot:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sw{width:10px;height:10px;border-radius:50%;flex:none}
+.sw.removed{background:transparent;border:2px solid var(--c-removed)}
+.sw.forum{border-radius:1px;transform:rotate(45deg) scale(.85)}
+.chip .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.figure{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding-block:14px 8px;display:grid;gap:6px}
+.figcap{padding-inline:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:13px;color:var(--muted)}
+.scroller{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+svg{display:block}
+.axis-label{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.axis-line{stroke:var(--axis);stroke-width:1}
+.grid-line{stroke:var(--rule);stroke-width:1}
+.ev-line{stroke:var(--axis);stroke-dasharray:2 3}
+.ev-num{font-family:var(--f-mono);font-size:10px;fill:var(--bg);font-weight:500}
+.ev-mark{fill:var(--ink)}
+.dot{cursor:pointer;stroke:var(--panel);stroke-width:1}
+.dot.removed{fill:var(--panel)!important;stroke:var(--c-removed);stroke-width:2}
+.dot.dim{opacity:.1}
+.band-bar{fill:var(--band)}
+.band-bar.hi{fill:var(--band-hi)}
+.band-label{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.tip{position:fixed;z-index:10;max-width:min(380px,calc(100vw - 32px));background:var(--tip-bg);color:var(--tip-ink);border:1px solid var(--rule);border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:12px 14px;display:grid;gap:6px;font-size:14px}
+.tip .meta{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
+.tip .ttl{font-family:var(--f-display);font-size:17px;line-height:1.25;font-weight:650}
+.tip .links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.tip .note{font-size:13px;color:var(--muted)}
+.tip .warn,.warnbox{font-size:13px;color:var(--warn);background:var(--warn-bg);border-radius:4px;padding:5px 8px}
+.tip .close{position:absolute;top:6px;right:8px;border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;line-height:1}
+.pill{font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;border:1px solid currentColor}
+a{color:var(--accent)}
+.events{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 22px;margin:0;padding:0;list-style:none}
+.events li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:14px}
+.events .num{font-family:var(--f-mono);font-size:11px;background:var(--ink);color:var(--bg);border-radius:3px;padding:1px 5px;font-variant-numeric:tabular-nums}
+.events .d{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:block}
+.events .src{font-size:12px}
+section{display:grid;gap:12px;min-width:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500;position:sticky;top:0;background:var(--panel)}
+td.date{font-family:var(--f-mono);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td .cat{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.notes{display:grid;gap:10px;max-width:78ch;font-size:14px;color:var(--ink)}
+.notes li{margin-bottom:6px}
+.muted{color:var(--muted)}
+.bars{display:grid;gap:6px;max-width:640px}
+.bar{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;font-size:13px}
+.bar .track{height:12px;background:var(--rule);border-radius:2px;display:flex;overflow:hidden}
+.bar .seg{height:100%}
+.bar .v{font-family:var(--f-mono);font-size:12px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.check td:first-child{font-weight:600;width:20%}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Coverage ledger · 2015–2026</div>
+    <h1>How the rape and child-abuse allegations against Trump were covered</h1>
+    <p class="lede">Each dot is one article, opinion piece, fact-check, forum thread or social post that reports or discusses allegations of rape, sexual abuse or abuse of minors against Donald Trump. Round dots are news and commentary; diamonds are forum posts. Dots stack by month, so taller columns mean more items in this sample. Numbered markers under the axis are the court rulings, filings and government actions those stories respond to, and the bars beneath show English Wikipedia attention. Hover a dot to see the source; click it to keep the card open and follow the link.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="controls" aria-label="Filters">
+    <div class="row" id="catRow"><span class="label">Type</span></div>
+    <div class="row" id="topicRow"><span class="label">Allegation</span></div>
+    <div class="row" id="regionRow"><span class="label">Region</span></div>
+    <div class="row" id="ownRow"><span class="label">Ownership</span></div>
+  </div>
+
+  <div class="figure">
+    <div class="figcap"><span id="shown"></span><span>Scroll sideways on narrow screens</span></div>
+    <div class="scroller" id="scroller"><svg id="chart" role="img" aria-label="Timeline of coverage: one dot per item, court events below the axis, Wikipedia pageviews at the bottom"></svg></div>
+  </div>
+
+  <section aria-labelledby="evh">
+    <h2 id="evh">Events in the record</h2>
+    <p class="muted">From the primary documents collected for this project: court dockets, opinions, verdict forms, DOJ and FBI records, and a congressional letter. The numbers match the markers on the timeline.</p>
+    <ol class="events" id="events"></ol>
+  </section>
+
+  <section aria-labelledby="fh">
+    <h2 id="fh">How it moved online</h2>
+    <p class="muted">First appearances found in the public 4chan /pol/ archive (4plebs), each looked up by hand with a date-bounded search. Each row links the earliest post found. Post text is not reproduced; threads can contain slurs and graphic language.</p>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Story</th><th>What the earliest post links to</th><th>My reading of the thread</th><th>Post</th></tr></thead><tbody id="firsts"></tbody></table></div>
+    <div class="warnbox"><b>Data-quality warning.</b> The earliest "trump rapist" results in that archive (June and July 2015) are about Trump's remark that some Mexican immigrants are rapists, not allegations against him. Keyword counts that don't separate the two overstate how early the allegations spread.</div>
+  </section>
+
+  <section aria-labelledby="ch">
+    <h2 id="ch">Headline versus record</h2>
+    <p class="muted">One state-affiliated outlet's headline, set against the primary document it drew on. This compares wording only. It says nothing about the outlet's intent.</p>
+    <div class="table-wrap"><table class="check"><thead><tr><th>Item</th><th>What it says</th><th>Source</th></tr></thead><tbody>
+      <tr><td>Press TV headline, 30 Jan 2026</td><td>"Explosive new Epstein files reveal Trump raped 13-year-old girl, murdered newborn." The article body calls the items "complaints submitted as tips" and says one has "no contact made".</td><td><a href="https://www.presstv.ir/Detail/2026/01/30/763226/Trump-rape-Epstein-girl-new-files-DOJ" target="_blank" rel="noopener">Press TV ↗</a></td></tr>
+      <tr><td>FBI tip table, 7 Aug 2025: the "newborn" tip</td><td>A caller alleges Trump was present when a relative murdered her newborn child. Response column: "no contact made". The tip does not say Trump killed anyone.</td><td><a href="https://www.justice.gov/epstein/files/DataSet%2010/EFTA01660651.pdf" target="_blank" rel="noopener">DOJ library EFTA01660651 ↗</a> (age prompt on justice.gov)</td></tr>
+      <tr><td>FBI tip table: the 2019 tip</td><td>A second-hand caller relays a friend's account of abuse by Trump at age 13 or 14. Response: lead sent to a field office; four FBI interviews of the friend followed (summaries, not sworn; no corroboration in the public record).</td><td><a href="https://www.justice.gov/epstein/files/DataSet%2012/EFTA02858497.pdf" target="_blank" rel="noopener">EFTA02858497 ↗</a></td></tr>
+      <tr><td>DOJ press release, 30 Jan 2026</td><td>Says some claims against Trump submitted before the 2020 election are "unfounded and false". The scope of that sentence is those tips; it does not name the 2019 interviews.</td><td><a href="https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files" target="_blank" rel="noopener">justice.gov ↗</a></td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section aria-labelledby="oh">
+    <h2 id="oh">Where the outlets are</h2>
+    <p class="muted">Outlets in this sample by headquarters region. Ownership labels follow how the outlets' owners are widely reported; check them before relying on them.</p>
+    <div class="bars" id="bars"></div>
+    <div class="legend"><span><i style="background:var(--c-opinion)"></i>State-controlled</span><span><i style="background:var(--c-court)"></i>State- or government-funded</span><span><i style="background:var(--axis)"></i>All other</span></div>
+  </section>
+
+  <section aria-labelledby="lh">
+    <h2 id="lh">All sources</h2>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Outlet</th><th>Headline or title</th><th>Link</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+
+  <section aria-labelledby="mh" class="notes">
+    <h2 id="mh">How this was built, and what it can't show</h2>
+    <ul>
+      <li><b>A curated sample, not a census.</b> News items came from about 40 web searches in several languages on 1–2 October 2026. Search favors large outlets and recent pages, so column heights reflect this sample and do not measure all coverage. Empty stretches mean the searches found nothing there.</li>
+      <li><b>Volume shows attention, not intent.</b> A tall column shows that outlets or forum users wrote about something that month. Nearly every spike sits on a court ruling, filing or government release. This page cannot show who started a claim or whether anyone coordinated, and it doesn't try to.</li>
+      <li><b>Forum posts.</b> <i>4chan /pol/:</i> six lookups through the 4plebs archive's web search, run by hand and at a human pace. The archive rejects bulk automated queries, so no counts were collected. <i>Reddit:</i> posts from a public Reddit archive (PullPush), found by targeted searches on specific stories (Carroll, the 2016 lawsuits, Epstein) across half-year windows from mid-2015 to mid-2026, keeping at most the top-scoring few per quarter and then selecting by reading each title. Search is loose and the archive is incomplete, so this is a sample of the most-upvoted relevant posts, not a count. Titles are the posters' wording and some are claims, not findings. Posts removed from Reddit are marked and not linked. X, Facebook and Telegram were not searched.</li>
+      <li><b>Wikipedia.</b> Monthly views of the English article on sexual misconduct allegations, from Wikimedia's public pageview data. It is a measure of reader interest only.</li>
+      <li><b>International outlets.</b> Found by searches in Spanish, German, French, Russian, Arabic and Chinese and by domain for state-affiliated outlets. A 2024 headline in one language does not show that another outlet saw it.</li>
+      <li><b>Types.</b> <i>Court &amp; legal</i> reports filings, rulings, verdicts and settlements. <i>News &amp; reaction</i> covers accusations, denials, releases and political responses. <i>Opinion &amp; advocacy</i> covers columns, self-published posts and partisan statements. <i>Fact-check &amp; explainer</i> covers fact-checks, timelines and explainers. <i>Forum &amp; social</i> covers 4chan and Reddit posts. Types were assigned by rules on the headline and URL, then spot-checked.</li>
+      <li><b>Court records.</b> Event markers link to the courts' own dockets and opinions where the court posts them, and to the Justice Department's published library where it holds the document.</li>
+      <li><b>Link status.</b> News links were opened on 1–2 October 2026. Some publishers block automated checks; those are marked "not verified" and carry an Internet Archive copy where one exists. The "Removed by publisher" item is backed by a 404 the Internet Archive recorded on the day of publication and by a contemporaneous report of the removal. No reason for any removal is assumed. Forum links were not checked live.</li>
+      <li><b>Headlines are the publishers' words.</b> Some say "raped", others "sexually abused". The legal findings are in the event list: a civil jury found sexual abuse and did not find rape under New York's definition, and a later ruling held Carroll's "rape" accusations substantially true in the broader sense. No allegation involving a minor has been tested in court.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="tip" id="tip" role="dialog" aria-live="polite" hidden></div>
+
+<script id="data" type="application/json">[
+{
+"date": "2015-07-27",
+"approx": false,
+"title": "Donald Trump’s Lawyers Threaten Daily Beast With Lawsuit Over Ex-Wife’s Alleged Sexual Assault Claims",
+"outlet": "The Hollywood Reporter",
+"url": "https://www.hollywoodreporter.com/news/politics-news/donald-trumps-lawyers-threaten-daily-811431/",
+"cat": "news",
+"status": "live",
+"topic": "ivana",
+"region": "United States"
+},
+{
+"date": "2015-07-27",
+"approx": false,
+"title": "/pol/ thread: First post in the archive search for 'ivana rape' (evening of the Daily Beast story); thread links Daily Beast, Guardian, CNN, NY Daily News, Time",
+"outlet": "4chan /pol/ (via 4plebs archive)",
+"url": "https://archive.4plebs.org/pol/post/48695345/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "ivana",
+"region": "United States",
+"platform": "4chan",
+"cited": [
+"The Daily Beast (7/27/2015)",
+"The Guardian (7/28/2015)",
+"CNN (7/28/2015)",
+"NY Daily News (7/28/2015)",
+"Time (7/28/2015)"
+],
+"framing": "Within hours, posters quote Ivana Trump's own retraction statement and circulate her denial; the story is treated as refuted (my reading).",
+"offensive": true
+},
+{
+"date": "2015-07-28",
+"approx": false,
+"title": "Donald Trump's Ex-Wife Ivana Disavows Old 'Rape' Allegation",
+"outlet": "ABC News",
+"url": "https://abcnews.com/Politics/donald-trumps-wife-ivana-disavows-rape-allegation/story?id=32732204",
+"cat": "news",
+"status": "live",
+"topic": "ivana",
+"region": "United States"
+},
+{
+"date": "2015-07-28",
+"approx": false,
+"title": "Trump campaign, Ivana Trump push back on ‘rape’ allegation report",
+"outlet": "Fox News",
+"url": "https://www.foxnews.com/politics/trump-campaign-ivana-trump-push-back-on-rape-allegation-report",
+"cat": "news",
+"status": "live",
+"topic": "ivana",
+"region": "United States"
+},
+{
+"date": "2015-07-28",
+"approx": false,
+"title": "That Time Michael Cohen Threatened The Daily Beast",
+"outlet": "The Daily Beast",
+"url": "https://www.thedailybeast.com/ex-wife-donald-trump-made-me-feel-violated-during-sex/",
+"cat": "news",
+"status": "live",
+"topic": "ivana",
+"region": "United States"
+},
+{
+"date": "2015-07-28",
+"approx": false,
+"title": "Donald Trump's Lawyer Went on a Rant Against a Reporter and Said, 'You Can't Rape Your Spouse'",
+"outlet": "VICE",
+"url": "https://www.vice.com/en/article/donald-trumps-lawyer-said-spousal-rape-isnt-a-thing-and-threatened-to-destroy-a-reporter-asking-about-it-vgtrn-728/",
+"cat": "news",
+"status": "live",
+"topic": "ivana",
+"region": "United States"
+},
+{
+"date": "2015-07-28",
+"approx": false,
+"title": "'You cannot rape your spouse': Donald Trump's lawyer threatens reporter over ex-wife's claim: Campaign spokesman and attorney responds to resurfaced assertions of Ivana Trump ‘rape’ with vulgar tirade",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/3eut1i/you_cannot_rape_your_spouse_donald_trumps_lawyer/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "other",
+"region": "United States",
+"platform": "Reddit",
+"score": 1258,
+"comments": 304,
+"reddit_removed": false
+},
+{
+"date": "2015-07-28",
+"approx": false,
+"title": "Michael \"You cannot rape your spouse.\" Cohen, Trump's Lawyer.",
+"outlet": "Reddit r/TwoXChromosomes",
+"url": "https://www.reddit.com/r/TwoXChromosomes/comments/3ewywl/michael_you_cannot_rape_your_spouse_cohen_trumps/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "other",
+"region": "United States",
+"platform": "Reddit",
+"score": 212,
+"comments": 110,
+"reddit_removed": false
+},
+{
+"date": "2015-07-29",
+"approx": true,
+"title": "Donald Trump's lawyer apologizes for saying \"You cannot rape your spouse\"",
+"outlet": "CBS News",
+"url": "https://www.cbsnews.com/news/trump-lawyer-you-cannot-rape-your-spouse",
+"cat": "news",
+"status": "unverified-blocked",
+"topic": "ivana",
+"region": "United States"
+},
+{
+"date": "2016-04-28",
+"approx": false,
+"title": "/pol/ thread: First post for 'Katie Johnson' + Trump: two days after the 4/26/2016 California filing; cites RadarOnline; same night a post links Heavy.com",
+"outlet": "4chan /pol/ (via 4plebs archive)",
+"url": "https://archive.4plebs.org/pol/post/72374013/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "suits2016",
+"region": "United States",
+"platform": "4chan",
+"cited": [
+"RadarOnline (exclusive)",
+"Heavy.com"
+],
+"framing": "Mixed. Early replies mock the pleading; by June-July posters cite Snopes ('no one has located her') and the California dismissal for failure to state a claim.",
+"offensive": true
+},
+{
+"date": "2016-06-21",
+"approx": false,
+"title": "/pol/ thread: Day after the New York refiling (6/20/2016): posts link Scribd copies of the court papers",
+"outlet": "4chan /pol/ (via 4plebs archive)",
+"url": "https://archive.4plebs.org/pol/post/78076060/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "suits2016",
+"region": "United States",
+"platform": "4chan",
+"cited": [
+"Scribd (copy of the complaint)"
+],
+"framing": "Treats the filing as news; later 6/23 Snopes quoted widely.",
+"offensive": true
+},
+{
+"date": "2016-06-24",
+"approx": false,
+"title": "Did you know that Donald Trump is being sued for being a pedophile rapist who sexually assaulted a 13 year old girl at one of convicted-pedophile Jeffrey Epstein's depraved parties? Why isn't the medi",
+"outlet": "Reddit r/EnoughTrumpSpam",
+"url": "https://www.reddit.com/r/EnoughTrumpSpam/comments/4pndqa/did_you_know_that_donald_trump_is_being_sued_for/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "suits2016",
+"region": "United States",
+"platform": "Reddit",
+"score": 462,
+"comments": 35,
+"reddit_removed": false
+},
+{
+"date": "2016-07-21",
+"approx": false,
+"title": "This woman accused Trump of sexual assault. She finally broke her silence.",
+"outlet": "Mother Jones",
+"url": "https://www.motherjones.com/politics/2016/07/donald-trump-sexual-assault-allegations-breaks-silence/",
+"cat": "news",
+"status": "live",
+"topic": "other",
+"region": "United States"
+},
+{
+"date": "2016-07-21",
+"approx": false,
+"title": "Woman Who Accused Donald Trump of Sexual Assault: ‘Don’t Call Me a Liar’",
+"outlet": "Fortune",
+"url": "https://fortune.com/2016/07/21/jill-harth-donald-trump/",
+"cat": "news",
+"status": "live",
+"topic": "other",
+"region": "United States"
+},
+{
+"date": "2016-07-21",
+"approx": false,
+"title": "Donald Trump accused of child rape in a federal lawsuit, with a co-defendent who is a convicted pedophile.",
+"outlet": "Reddit r/Feminism",
+"url": "https://www.reddit.com/r/Feminism/comments/4tx0rz/donald_trump_accused_of_child_rape_in_a_federal/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "suits2016",
+"region": "United States",
+"platform": "Reddit",
+"score": 494,
+"comments": 70,
+"reddit_removed": false
+},
+{
+"date": "2016-09-17",
+"approx": false,
+"title": "/pol/ thread: Day after the 9/16/2016 voluntary dismissal: posts quote the Daily Beast item that the lawyer would refile with 'an additional witness'",
+"outlet": "4chan /pol/ (via 4plebs archive)",
+"url": "https://archive.4plebs.org/pol/post/89253898/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "suits2016",
+"region": "United States",
+"platform": "4chan",
+"cited": [
+"The Daily Beast (9/16/2016)"
+],
+"framing": "Used to argue the case was baseless.",
+"offensive": true
+},
+{
+"date": "2016-10-14",
+"approx": false,
+"title": "All the assault allegations against Donald Trump, recapped",
+"outlet": "PBS NewsHour",
+"url": "https://www.pbs.org/newshour/politics/assault-allegations-donald-trump-recapped",
+"cat": "factcheck",
+"status": "live",
+"topic": "other",
+"region": "United States"
+},
+{
+"date": "2016-10-27",
+"approx": false,
+"title": "All the allegations women have made against Donald Trump",
+"outlet": "NBC News",
+"url": "https://www.nbcnews.com/politics/2016-election/allegations-women-have-made-against-donald-trump-n665731",
+"cat": "factcheck",
+"status": "live",
+"topic": "other",
+"region": "United States"
+},
+{
+"date": "2016-11-02",
+"approx": true,
+"title": "Woman Accusing Trump Of Child Rape Abruptly Cancels Press Conference, Citing Threats",
+"outlet": "CBS News",
+"url": "https://www.cbsnews.com/losangeles/news/woman-accusing-trump-of-child-rape-cancels-press-conference/",
+"cat": "news",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260627053424/https://www.cbsnews.com/losangeles/news/woman-accusing-trump-of-child-rape-cancels-press-conference/",
+"topic": "suits2016",
+"region": "United States"
+},
+{
+"date": "2016-11-02",
+"approx": false,
+"title": "Trump Rape Accuser Cancels Press Event",
+"outlet": "Courthouse News",
+"url": "https://www.courthousenews.com/trump-rape-accuser-cancels-press-event/",
+"cat": "news",
+"status": "live",
+"topic": "suits2016",
+"region": "United States"
+},
+{
+"date": "2016-11-02",
+"approx": false,
+"title": "Donald Trump's Child Rape Accuser Canceled Her Press Conference Due to Death Threats",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/5at1bx/donald_trumps_child_rape_accuser_canceled_her/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "suits2016",
+"region": "United States",
+"platform": "Reddit",
+"score": 21451,
+"comments": 6325,
+"reddit_removed": false
+},
+{
+"date": "2016-11-02",
+"approx": false,
+"title": "Trump Child-Rape Accuser to Speak Today",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/5aruyn/trump_childrape_accuser_to_speak_today/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "suits2016",
+"region": "United States",
+"platform": "Reddit",
+"score": 8628,
+"comments": 3803,
+"reddit_removed": false
+},
+{
+"date": "2016-11-03",
+"approx": false,
+"title": "Donald Trump 'threatened to kill rape accuser if she reported him'",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/5ax9la/donald_trump_threatened_to_kill_rape_accuser_if/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "suits2016",
+"region": "United States",
+"platform": "Reddit",
+"score": 8209,
+"comments": 3339,
+"reddit_removed": false
+},
+{
+"date": "2016-11-04",
+"approx": true,
+"title": "Trump rape accuser skips press conference, citing threats",
+"outlet": "Times of Israel",
+"url": "https://www.timesofisrael.com/woman-accusing-trump-of-rape-calls-off-press-conference-citing-threats/",
+"cat": "news",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20240809101756/https://www.timesofisrael.com/woman-accusing-trump-of-rape-calls-off-press-conference-citing-threats/",
+"topic": "suits2016",
+"region": "United States"
+},
+{
+"date": "2016-11-05",
+"approx": false,
+"title": "Donald Trump’s Child-Rape Accuser Drops Lawsuit After Receiving Threats",
+"outlet": "Yahoo News",
+"url": "https://www.yahoo.com/news/donald-trump-child-rape-accuser-drops-lawsuit-receiving-174226675.html",
+"cat": "court",
+"status": "live",
+"topic": "suits2016",
+"region": "United States"
+},
+{
+"date": "2017-03-14",
+"approx": false,
+"title": "President Trump on Witness List in Case Involving Pedophile Billionaire Jeffrey Epstein",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/5zfiwc/president_trump_on_witness_list_in_case_involving/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 7163,
+"comments": 1129,
+"reddit_removed": false
+},
+{
+"date": "2017-03-15",
+"approx": false,
+"title": "President Trump on witness list in Palm Beach lawsuit involving billionaire pedophile",
+"outlet": "Reddit r/Impeach_Trump",
+"url": "https://www.reddit.com/r/Impeach_Trump/comments/5ziut4/president_trump_on_witness_list_in_palm_beach/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 8552,
+"comments": 319,
+"reddit_removed": false
+},
+{
+"date": "2017-05-23",
+"approx": false,
+"title": "Donald Trump on witness list in sex offender Jeffrey Epstein case",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/6cxt8t/donald_trump_on_witness_list_in_sex_offender/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 570,
+"comments": 29,
+"reddit_removed": false
+},
+{
+"date": "2017-11-17",
+"approx": false,
+"title": "Reminder: \"On the fourth and final sexual encounter with Defendant Trump, Defendant Trump tied Plaintiff to a bed, exposed himself to Plaintiff, and then proceeded to forcibly rape Plaintiff.\" Plainti",
+"outlet": "Reddit r/EnoughTrumpSpam",
+"url": "https://www.reddit.com/r/EnoughTrumpSpam/comments/7di65x/reminder_on_the_fourth_and_final_sexual_encounter/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "other",
+"region": "United States",
+"platform": "Reddit",
+"score": 5143,
+"comments": 300,
+"reddit_removed": false
+},
+{
+"date": "2017-12-16",
+"approx": false,
+"title": "HOLY SHIT! The Lisa Bloom \"accuser\" she was texting with who abruptly cancelled the press conference was the same girl that also sued Jeffrey Epstein! Was this a STING OPERATION? They were trying to f",
+"outlet": "Reddit r/The_Donald",
+"url": "https://www.reddit.com/r/The_Donald/comments/7k4jh8/holy_shit_the_lisa_bloom_accuser_she_was_texting/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 4394,
+"comments": 105,
+"reddit_removed": false
+},
+{
+"date": "2017-12-22",
+"approx": true,
+"title": "Statement of Jill Harth to The Hill",
+"outlet": "The Hill",
+"url": "https://thehill.com/homenews/administration/365534-statement-of-jill-harth-to-the-hill/",
+"cat": "news",
+"status": "unverified-blocked",
+"topic": "other",
+"region": "United States"
+},
+{
+"date": "2018-04-16",
+"approx": false,
+"title": "'Rapist in the White House’ Will Be Projected on Trump's Hotel for Sexual Assault Awareness Month",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/8cqiw3/rapist_in_the_white_house_will_be_projected_on/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "other",
+"region": "United States",
+"platform": "Reddit",
+"score": 8366,
+"comments": 542,
+"reddit_removed": false
+},
+{
+"date": "2018-06-27",
+"approx": false,
+"title": "Here's a reminder that President Trump and Jeffrey Epstein were accused of violently raping a 13-year-old girl at an orgy in the 90s. She had to eventually drop the lawsuit due to fear for her life.",
+"outlet": "Reddit r/The_Mueller",
+"url": "https://www.reddit.com/r/The_Mueller/comments/8u6z4x/heres_a_reminder_that_president_trump_and_jeffrey/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 8486,
+"comments": 555,
+"reddit_removed": false
+},
+{
+"date": "2019-06-21",
+"approx": false,
+"title": "Advice columnist E. Jean Carroll accuses Trump of sexual assault | CBC News",
+"outlet": "CBC",
+"url": "https://www.cbc.ca/news/world/e-jean-carroll-donald-trump-new-york-magazine-1.5185627",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Canada",
+"ownership": "state-funded"
+},
+{
+"date": "2019-06-21",
+"approx": false,
+"title": "Writer E. Jean Carroll makes sexual assault claims against Trump and Moonves",
+"outlet": "CBS News",
+"url": "https://www.cbsnews.com/news/e-jean-carroll-makes-sexual-assault-claims-against-trump-and-moonves-new-york-magazine-2019-06-21/",
+"cat": "news",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260630135611/https://www.cbsnews.com/news/e-jean-carroll-makes-sexual-assault-claims-against-trump-and-moonves-new-york-magazine-2019-06-21/",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2019-06-21",
+"approx": false,
+"title": "Famed columnist E. Jean Carroll claims Trump sexually assaulted her in 1990s (headline from the URL; text not archived)",
+"outlet": "New York Post",
+"cat": "removed",
+"status": "removed",
+"archive": "https://web.archive.org/web/20190621230214/https://nypost.com/2019/06/21/famed-columnist-e-jean-carroll-claims-trump-sexually-assaulted-her-in-1990s/",
+"topic": "carroll",
+"evidence": "https://theweek.com/speedreads/849023/new-york-post-removed-all-articles-about-trump-rape-allegation-staffers-know-why",
+"note": "Removed by the publisher. The URL returns 404 today; the Internet Archive recorded a 404 there on 2019-06-21. The Week reported the Post removed its articles on the allegation. No archived copy of the text exists.",
+"region": "United States"
+},
+{
+"date": "2019-06-21",
+"approx": false,
+"title": "/pol/ thread: First thread, same day New York magazine/The Cut published Carroll's account; links The Cut; a 13:43 post links the NY Post article that was later rem",
+"outlet": "4chan /pol/ (via 4plebs archive)",
+"url": "https://archive.4plebs.org/pol/post/217009844/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "4chan",
+"cited": [
+"The Cut / New York magazine",
+"New York Post (later removed)",
+"The Guardian",
+"The Independent",
+"Variety"
+],
+"framing": "Mostly derision, plus joke 'accusations' against Carroll herself; some posts use the story to predict harm to Trump (my reading).",
+"offensive": true
+},
+{
+"date": "2019-06-21",
+"approx": false,
+"title": "E. Jean Carroll: “Trump attacked me in the dressing room of Bergdorf Goodman.”",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/c3crkh/e_jean_carroll_trump_attacked_me_in_the_dressing/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 32579,
+"comments": 4608,
+"reddit_removed": false
+},
+{
+"date": "2019-06-24",
+"approx": false,
+"title": "E. Jean Carroll 'not my type,' Donald Trump says",
+"outlet": "Washington Times",
+"url": "https://www.washingtontimes.com/news/2019/jun/24/e-jean-carroll-not-my-type-donald-trump-says/",
+"cat": "news",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20201108010855/https://www.washingtontimes.com/news/2019/jun/24/e-jean-carroll-not-my-type-donald-trump-says/",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2019-06-24",
+"approx": false,
+"title": "Donald Trump Rape Accuser E. Jean Carroll Says She’s Received Death Threats Since Making Allegation",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/c4o6m4/donald_trump_rape_accuser_e_jean_carroll_says/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 23129,
+"comments": 2020,
+"reddit_removed": false
+},
+{
+"date": "2019-06-24",
+"approx": false,
+"title": "Sunday Morning Talk Shows Largely Ignored Trump Rape Allegation. The “big five” — NBC, ABC, CBS, CNN and Fox — were all but silent on E. Jean Carroll’s horrifying claim.",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/c4fng4/sunday_morning_talk_shows_largely_ignored_trump/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 7708,
+"comments": 514,
+"reddit_removed": false
+},
+{
+"date": "2019-06-25",
+"approx": false,
+"title": "Trump Says E. Jean Carroll Is Lying About Sexual Assault",
+"outlet": "Fortune",
+"url": "https://fortune.com/2019/06/25/e-jean-carroll-trump-rape-allegations/",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2019-06-25",
+"approx": false,
+"title": "Donald Trump Says His Latest Rape Accuser Is 'Not My Type' After She Detailed Violent Sexual Assault",
+"outlet": "Yahoo News",
+"url": "https://news.yahoo.com/donald-trump-says-latest-rape-153013652.html",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2019-06-25",
+"approx": false,
+"title": "The New York Post removed all articles about the Trump rape allegation, and staffers know why",
+"outlet": "The Week",
+"url": "https://theweek.com/speedreads/849023/new-york-post-removed-all-articles-about-trump-rape-allegation-staffers-know-why",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2019-06-25",
+"approx": false,
+"title": "Trump on E. Jean Carroll Sexual Assault Claim: “She’s Not My Type”",
+"outlet": "The Hollywood Reporter",
+"url": "https://www.hollywoodreporter.com/news/trump-says-accuser-e-jean-carroll-not-my-type-1220818",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2019-06-25",
+"approx": false,
+"title": "'She's not my type,' Trump says of E. Jean Carroll, who accused him of sexual assault",
+"outlet": "NBC News",
+"url": "https://www.nbcnews.com/politics/donald-trump/she-s-not-my-type-trump-says-e-jean-carroll-n1021331",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2019-06-25",
+"approx": false,
+"title": "Trump says woman who accused him of sexual assault is not his 'type'",
+"outlet": "PBS NewsHour",
+"url": "https://www.pbs.org/newshour/politics/trump-says-woman-who-accused-him-of-sexual-assault-is-not-his-type",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2019-06-27",
+"approx": false,
+"title": "Two women come forward to corroborate Donald Trump rape accuser E Jean Carroll's claim",
+"outlet": "Yahoo News",
+"url": "https://news.yahoo.com/two-women-come-forward-corroborate-190744440.html",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2019-07-25",
+"approx": false,
+"title": "As Mueller Testifies, Trump Rape Accuser Says She Wishes President's Alleged Victims 'Got 1/20th of That Congressional Focus' — Last month, journalist E. Jean Carroll became the 24th woman to publicly",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/chlprx/as_mueller_testifies_trump_rape_accuser_says_she/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 5527,
+"comments": 215,
+"reddit_removed": false
+},
+{
+"date": "2019-08-16",
+"approx": false,
+"title": "Donald J. Trump and Jeffrey Epstein allegedly raped Katie Johnson (13 years old) in 1994. Here is her full 7 minute testimony of the event.",
+"outlet": "Reddit r/BreadTube",
+"url": "https://www.reddit.com/r/BreadTube/comments/cqzc5y/donald_j_trump_and_jeffrey_epstein_allegedly/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 4323,
+"comments": 326,
+"reddit_removed": false
+},
+{
+"date": "2019-10-21",
+"approx": false,
+"title": "Wait, ‘Katie Johnson' actually exists?",
+"outlet": "Sacramento News & Review",
+"url": "https://sacramento.newsreview.com/2019/10/21/wait-katie-johnson-actually-exists/",
+"cat": "news",
+"status": "live",
+"topic": "suits2016",
+"region": "United States"
+},
+{
+"date": "2019-11-04",
+"approx": false,
+"title": "E. Jean Carroll sues Trump for defamation",
+"outlet": "Axios",
+"url": "https://www.axios.com/2019/11/04/e-jean-carroll-lawsuit-donald-trump-defamation",
+"cat": "court",
+"status": "unverified-blocked",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2019-11-04",
+"approx": false,
+"title": "E. Jean Carroll Sues Trump for Lying about Sexually Assaulting Her",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/drjdg2/e_jean_carroll_sues_trump_for_lying_about/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 4453,
+"comments": 68,
+"reddit_removed": false
+},
+{
+"date": "2020-01-09",
+"approx": false,
+"title": "Current President Donald Trump and first lady with human trafficker Ghislaine Maxwell and convicted child sex trafficker Jeffrey Epstein.",
+"outlet": "Reddit r/pics",
+"url": "https://www.reddit.com/r/pics/comments/em49bk/current_president_donald_trump_and_first_lady/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 100967,
+"comments": 5730,
+"reddit_removed": false
+},
+{
+"date": "2020-01-09",
+"approx": false,
+"title": "President Donald Trump and convicted child sex trafficker Jeffrey Epstein discussing women at 1992 party",
+"outlet": "Reddit r/pics",
+"url": "https://www.reddit.com/r/pics/comments/em9t4a/president_donald_trump_and_convicted_child_sex/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 58984,
+"comments": 4195,
+"reddit_removed": false
+},
+{
+"date": "2020-01-10",
+"approx": false,
+"title": "Trump loses bid to dismiss rape accuser's defamation lawsuit in New York",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/emjwj4/trump_loses_bid_to_dismiss_rape_accusers/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 11291,
+"comments": 371,
+"reddit_removed": false
+},
+{
+"date": "2020-01-30",
+"approx": false,
+"title": "E. Jean Carroll requests DNA sample from Trump as evidence for rape allegation",
+"outlet": "Axios",
+"url": "https://www.axios.com/2020/01/30/e-jean-carroll-trump-dna-sample-dress-rape",
+"cat": "court",
+"status": "unverified-blocked",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2020-01-30",
+"approx": false,
+"title": "E. Jean Carroll requests Trump's DNA related to sexual assault allegation",
+"outlet": "ABC News",
+"url": "https://abcnews.com/US/jean-carroll-requests-trumps-dna-related-sexual-assault/story?id=68648921",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2020-01-30",
+"approx": false,
+"title": "E. Jean Carroll, Who Says Trump Raped Her, Seeks His DNA",
+"outlet": "The Daily Beast",
+"url": "https://www.thedailybeast.com/e-jean-carroll-who-accused-trump-of-rape-reportedly-seeks-his-dna/",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2020-01-30",
+"approx": false,
+"title": "E. Jean Carroll's lawyers request DNA sample from Trump",
+"outlet": "PBS NewsHour",
+"url": "https://www.pbs.org/newshour/nation/e-jean-carrolls-lawyers-request-dna-sample-from-trump",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2020-01-30",
+"approx": false,
+"title": "Trump's DNA Is Sought in Defamation Lawsuit by Rape Accuser",
+"outlet": "Bloomberg",
+"url": "https://www.bloomberg.com/news/articles/2020-01-30/trump-s-dna-is-sought-in-defamation-lawsuit-by-rape-accuser",
+"cat": "court",
+"status": "unverified-blocked",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2020-01-30",
+"approx": false,
+"title": "E Jean Carroll, who says Trump raped her, seeks president’s DNA",
+"outlet": "Al Jazeera",
+"url": "https://www.aljazeera.com/news/2020/1/30/e-jean-carroll-who-says-trump-raped-her-seeks-presidents-dna",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "Middle East",
+"ownership": "state-funded"
+},
+{
+"date": "2020-02-19",
+"approx": false,
+"title": "E. Jean Carroll fired from ELLE magazine following Trump rape allegation",
+"outlet": "NBC News",
+"url": "https://www.nbcnews.com/news/us-news/e-jean-carroll-fired-elle-magazine-following-trump-rape-allegation-n1138591",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2020-02-19",
+"approx": false,
+"title": "Trump rape accuser says he's trying to delay her defamation suit and stall on giving DNA",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/f69mkz/trump_rape_accuser_says_hes_trying_to_delay_her/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 20379,
+"comments": 1029,
+"reddit_removed": false
+},
+{
+"date": "2020-02-19",
+"approx": false,
+"title": "E. Jean Carroll says Trump raped her. She’s suing him. Now she’s been fired from Elle.",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/f6jf3p/e_jean_carroll_says_trump_raped_her_shes_suing/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 8520,
+"comments": 475,
+"reddit_removed": false
+},
+{
+"date": "2020-03-29",
+"approx": false,
+"title": "Trump is a Rapist - up-vote this to not have anything come to your inbox.",
+"outlet": "Reddit r/ChapoTrapHouse",
+"url": "https://www.reddit.com/r/ChapoTrapHouse/comments/fr63y3/trump_is_a_rapist_upvote_this_to_not_have/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "other",
+"region": "United States",
+"platform": "Reddit",
+"score": 5244,
+"comments": 61,
+"reddit_removed": true
+},
+{
+"date": "2020-05-13",
+"approx": false,
+"title": "The great evil Republicans remain silent about E. Jean Carroll’s charge that Trump raped her.",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/gj4yaq/the_great_evil_republicans_remain_silent_about_e/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 10144,
+"comments": 533,
+"reddit_removed": false
+},
+{
+"date": "2020-05-31",
+"approx": false,
+"title": "Anonymous doc leaks: Trump raped a 13-year-old among others and settled to silence the victims. Let's discuss.",
+"outlet": "Reddit r/MarchAgainstTrump",
+"url": "https://www.reddit.com/r/MarchAgainstTrump/comments/gu4cqy/anonymous_doc_leaks_trump_raped_a_13yearold_among/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "other",
+"region": "United States",
+"platform": "Reddit",
+"score": 1430,
+"comments": 76,
+"reddit_removed": false
+},
+{
+"date": "2020-08-30",
+"approx": false,
+"title": "Donald Trump is accused of raping a 13 year old girl with Jeffery Epstein (in case anyone forgot)",
+"outlet": "Reddit r/The_Mueller",
+"url": "https://www.reddit.com/r/The_Mueller/comments/ijbwk6/donald_trump_is_accused_of_raping_a_13_year_old/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 32148,
+"comments": 1012,
+"reddit_removed": false
+},
+{
+"date": "2020-09-09",
+"approx": false,
+"title": "Justice Department seeks to defend Trump in E. Jean Carroll defamation lawsuit",
+"outlet": "ABC13 Houston",
+"url": "https://abc13.com/justice-department-seeks-to-defend-trump-in-e-jean-carroll-defamation-lawsuit/6415458/",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2020-09-09",
+"approx": true,
+"title": "Department of Justice moves to defend Trump in E. Jean Carroll defamation lawsuit",
+"outlet": "CBS News",
+"url": "https://www.cbsnews.com/news/department-of-justice-trump-defense-defamation-lawsuit-e-jean-carroll/",
+"cat": "court",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260816221811/https://www.cbsnews.com/news/department-of-justice-trump-defense-defamation-lawsuit-e-jean-carroll/",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2020-09-09",
+"approx": false,
+"title": "DOJ seeks to defend Trump in suit by E. Jean Carroll, who has accused him of sexual assault",
+"outlet": "NBC News",
+"url": "https://www.nbcnews.com/politics/justice-department/doj-seeks-defend-trump-suit-e-jean-carroll-who-has-n1239589",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2020-09-09",
+"approx": false,
+"title": "In Unusual Move, DOJ To Defend Trump In E. Jean Carroll's Defamation Suit",
+"outlet": "NPR",
+"url": "https://www.npr.org/2020/09/09/911005976/in-unusual-move-doj-to-defend-trump-in-e-jean-carrolls-defamation-suit",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2020-09-09",
+"approx": false,
+"title": "Trump's Being Sued by His Rape Accuser. He Wants Taxpayers to Pay His Bill - The Department of Justice is trying to take over from Trump's legal team in his case against E. Jean Carroll, who's suing T",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/iph2ei/trumps_being_sued_by_his_rape_accuser_he_wants/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 13080,
+"comments": 355,
+"reddit_removed": false
+},
+{
+"date": "2020-09-13",
+"approx": false,
+"title": "Trump's admission about walking in on underage girls in dressing rooms hits r/PedoGate. For some odd reason, several users are suddenly uninterested in exposing pedophiles.",
+"outlet": "Reddit r/SubredditDrama",
+"url": "https://www.reddit.com/r/SubredditDrama/comments/irr6bu/trumps_admission_about_walking_in_on_underage/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 14203,
+"comments": 795,
+"reddit_removed": false
+},
+{
+"date": "2020-10-17",
+"approx": false,
+"title": "Does being attracted to 15-year-olds make one a pedophile? r/conspiracyII tries to argue why Trump isn't a pedophile",
+"outlet": "Reddit r/SubredditDrama",
+"url": "https://www.reddit.com/r/SubredditDrama/comments/jcpmni/does_being_attracted_to_15yearolds_make_one_a/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 6404,
+"comments": 954,
+"reddit_removed": false
+},
+{
+"date": "2020-10-27",
+"approx": false,
+"title": "Justice Department no substitute for Trump in defamation case, judge says",
+"outlet": "ABC News",
+"url": "https://abcnews.com/US/justice-department-substitute-trump-defamation-case-judge/story?id=73854273",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2020-10-27",
+"approx": false,
+"title": "Judge rejects Justice Dept. bid to defend Trump in E. Jean Carroll defamation case",
+"outlet": "Washington Post",
+"url": "https://www.washingtonpost.com/national-security/jean-carroll-trump-justice-department/2020/10/27/f00541b0-1859-11eb-aeec-b93bcc29a01b_story.html",
+"cat": "court",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20230331132416/https://www.washingtonpost.com/national-security/jean-carroll-trump-justice-department/2020/10/27/f00541b0-1859-11eb-aeec-b93bcc29a01b_story.html",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2020-12-11",
+"approx": false,
+"title": "Trump Is 'Desperate' to Avoid Rape Accuser E. Jean Carroll in Court",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/kb9fvn/trump_is_desperate_to_avoid_rape_accuser_e_jean/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 20664,
+"comments": 802,
+"reddit_removed": false
+},
+{
+"date": "2020-12-20",
+"approx": false,
+"title": "Trump raped a kid together with Epstein. Here's the legal document.",
+"outlet": "Reddit r/Fuckthealtright",
+"url": "https://www.reddit.com/r/Fuckthealtright/comments/kgsapl/trump_raped_a_kid_together_with_epstein_heres_the/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 4529,
+"comments": 191,
+"reddit_removed": false
+},
+{
+"date": "2021-01-16",
+"approx": false,
+"title": "Trump Asks Appeals Court to Let Him Dodge Rape Accuser Suit",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/kyopkw/trump_asks_appeals_court_to_let_him_dodge_rape/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 5020,
+"comments": 282,
+"reddit_removed": false
+},
+{
+"date": "2021-09-15",
+"approx": false,
+"title": "U.S. judge rules Trump cannot stop rape accuser's lawsuit from proceeding",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/poz10a/us_judge_rules_trump_cannot_stop_rape_accusers/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 4372,
+"comments": 201,
+"reddit_removed": true
+},
+{
+"date": "2021-12-01",
+"approx": false,
+"title": "Woman testifies that Jeffrey Epstein flew her to meet Trump when she was 14-years-old",
+"outlet": "Reddit r/BadChoicesGoodStories",
+"url": "https://www.reddit.com/r/BadChoicesGoodStories/comments/r6r5xh/woman_testifies_that_jeffrey_epstein_flew_her_to/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 1759,
+"comments": 77,
+"reddit_removed": false
+},
+{
+"date": "2022-03-11",
+"approx": false,
+"title": "Judge rejects Trump's attempt to countersue accuser E. Jean Carroll, calling it a delay tactic",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/tbvhp7/judge_rejects_trumps_attempt_to_countersue/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 4386,
+"comments": 76,
+"reddit_removed": true
+},
+{
+"date": "2022-09-20",
+"approx": false,
+"title": "Trump rape accuser E. Jean Carroll plans new claims against former president",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/xjkwyv/trump_rape_accuser_e_jean_carroll_plans_new/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 455,
+"comments": 26,
+"reddit_removed": true
+},
+{
+"date": "2022-09-21",
+"approx": false,
+"title": "E. Jean Carroll says she will sue Trump under NY law for sexual assault and wants his deposition",
+"outlet": "CNN",
+"url": "https://us.cnn.com/2022/09/20/politics/e-jean-carroll-trump-new-york-adult-survivors-act/index.html",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2022-11-24",
+"approx": false,
+"title": "E. Jean Carroll sues Trump for battery and defamation as lookback window for adult sex abuse survivors’ suits opens in New York",
+"outlet": "CNN",
+"url": "https://www.cnn.com/2022/11/24/politics/e-jean-carroll-trump-battery-defamation-lawsuit/index.html",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2022-11-24",
+"approx": false,
+"title": "E Jean Carroll files civil lawsuit against Donald Trump as New York Adult Survivors Act opens window for sexual assault suits | abc7chicago.com",
+"outlet": "ABC7 Chicago",
+"url": "https://abc7chicago.com/amp/post/e-jean-carroll-donald-trump-new-york-adult-survivors-act-sexual-assault/12489838/",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2022-11-24",
+"approx": false,
+"title": "E Jean Carroll files new rape lawsuit against Trump under NY’s Adult Survivors Act",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/z3jnqc/e_jean_carroll_files_new_rape_lawsuit_against/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 3910,
+"comments": 157,
+"reddit_removed": true
+},
+{
+"date": "2022-12-01",
+"approx": false,
+"title": "Timeline: E. Jean Carroll v. Donald Trump and the Defamation Legal Battle",
+"outlet": "First Amendment Watch",
+"url": "https://firstamendmentwatch.org/timeline-e-jean-carroll-v-donald-trump-and-the-defamation-legal-battle/",
+"cat": "factcheck",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-01-14",
+"approx": false,
+"title": "In newly unsealed deposition, Trump claimed his rape accuser said \"it was very sexy to be raped\"",
+"outlet": "Reddit r/law",
+"url": "https://www.reddit.com/r/law/comments/10bvso9/in_newly_unsealed_deposition_trump_claimed_his/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 758,
+"comments": 108,
+"reddit_removed": false
+},
+{
+"date": "2023-02-10",
+"approx": false,
+"title": "In Trump rape lawsuit, judge weighs",
+"outlet": "Courthouse News",
+"url": "https://www.courthousenews.com/in-trump-rape-lawsuit-judge-weighs-quid-pro-quo-dna-offer/",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-04-24",
+"approx": true,
+"title": "E. Jean Carroll lawsuit against Trump for defamation, battery set for trial on Tuesday",
+"outlet": "CBS News",
+"url": "https://www.cbsnews.com/news/e-jean-carroll-lawsuit-against-trump-defamation-battery-trial-tuesday/",
+"cat": "court",
+"status": "unverified-blocked",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-04-25",
+"approx": false,
+"title": "Opening statements conclude in Trump's trial over E. Jean Carroll’s rape allegation",
+"outlet": "NBC News",
+"url": "https://www.nbcnews.com/politics/donald-trump/trump-e-jean-carroll-trial-begins-alleged-rape-rcna80049",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-04-25",
+"approx": false,
+"title": "E. Jean Carroll battery and defamation trial against Donald Trump begins: What to know",
+"outlet": "CNN",
+"url": "https://www.cnn.com/2023/04/25/politics/e-jean-carroll-trump-defamation-trial/index.html",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-04-26",
+"approx": false,
+"title": "Trump rape accuser's claim not a 'he said, she said,' lawyer says as trial starts",
+"outlet": "Reddit r/news",
+"url": "https://www.reddit.com/r/news/comments/12zi631/trump_rape_accusers_claim_not_a_he_said_she_said/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 30562,
+"comments": 1895,
+"reddit_removed": true
+},
+{
+"date": "2023-05-05",
+"approx": false,
+"title": "Key moments from the video of Trump’s deposition in E. Jean Carroll trial released to the public",
+"outlet": "CNN",
+"url": "https://www.cnn.com/2023/05/05/politics/trump-deposition-released-e-jean-carroll-trial/index.html",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "US jury finds Donald Trump sexually abused E Jean Carroll",
+"outlet": "Al Jazeera",
+"url": "https://www.aljazeera.com/news/2023/5/9/donald-trump-found-guilty-of-sexually-abusing-e-jean-carroll",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "Middle East",
+"ownership": "state-funded"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "Jury finds Donald Trump sexually abused E. Jean Carroll in civil case",
+"outlet": "CNN",
+"url": "https://www.cnn.com/2023/05/09/politics/e-jean-carroll-trump-lawsuit-battery-defamation-verdict/index.html",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "E. Jean Carroll's Case Against Trump Explained",
+"outlet": "Forbes",
+"url": "https://www.forbes.com/sites/alisondurkee/2023/05/09/e-jean-carrolls-case-against-trump-explained/",
+"cat": "factcheck",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20251105035221/https://www.forbes.com/sites/alisondurkee/2023/05/09/e-jean-carrolls-case-against-trump-explained/",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "Jury Sides With E. Jean Carroll In Civil Rape Trial Against Donald Trump",
+"outlet": "HuffPost",
+"url": "https://www.huffpost.com/entry/jury-verdict-e-jean-carroll-trump-rape-case_n_644d4035e4b039ec4e855930",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "Trump found liable for sexually abusing and defaming E. Jean Carroll in civil trial and is ordered to pay $5 million",
+"outlet": "NBC News",
+"url": "https://www.nbcnews.com/politics/donald-trump/jury-reaches-verdict-e-jean-carroll-rape-defamation-case-trump-rcna82778",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "Was Trump 'Found Guilty' of Sexually Assaulting E. Jean Carroll?",
+"outlet": "Snopes",
+"url": "https://www.snopes.com/news/2023/05/09/trump-liable-sexual-abuse/",
+"cat": "factcheck",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "Jury Finds Trump Sexually Abused, Defamed Writer E. Jean Carroll but Rejects Rape Claim",
+"outlet": "U.S. News & World Report",
+"url": "https://www.usnews.com/news/national-news/articles/2023-05-09/jury-finds-trump-sexually-abused-defamed-writer-e-jean-carroll-but-rejects-rape-claim",
+"cat": "court",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20230531010130/https://www.usnews.com/news/national-news/articles/2023-05-09/jury-finds-trump-sexually-abused-defamed-writer-e-jean-carroll-but-rejects-rape-claim",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "Trump sexually abused writer E. Jean Carroll, jury finds",
+"outlet": "Press TV",
+"url": "https://www.presstv.ir/Detail/2023/05/09/703078/Trump-found-guilty-of-sexually-abusing-writer",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Middle East",
+"ownership": "state-controlled"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "Jury finds Trump liable in writer Carroll’s abuse, defamation case",
+"outlet": "TASS",
+"url": "https://tass.com/world/1615165",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Russia & Ukraine",
+"ownership": "state-controlled"
+},
+{
+"date": "2023-05-09",
+"approx": true,
+"title": "Donald Trump reconnu coupable d'agression sexuelle sur une ex-journaliste",
+"outlet": "France 24",
+"url": "https://www.france24.com/fr/am%C3%A9riques/20230509-donald-trump-reconnu-coupable-d-agression-sexuelle-par-un-tribunal-civil-de-new-york",
+"cat": "news",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260529094012/https://www.france24.com/fr/am%C3%A9riques/20230509-donald-trump-reconnu-coupable-d-agression-sexuelle-par-un-tribunal-civil-de-new-york",
+"topic": "carroll",
+"region": "Europe",
+"ownership": "state-funded"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "Trump fue declarado culpable de agresión sexual",
+"outlet": "Diario de Cuyo",
+"url": "https://www.diariodecuyo.com.ar/noticias/trump-fue-declarado-culpable-de-agresion-sexual-42813.html",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Latin America"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "Суд присяжных в США признал Дональда Трампа виновным в сексуальном насилии",
+"outlet": "Hromadske",
+"url": "https://hromadske.ua/ru/posts/sud-prisyazhnyh-v-ssha-priznal-donalda-trampa-vinovnym-v-seksualnom-nasilii",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Russia & Ukraine"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "Суд Манхэттена постановил, что почти 30 лет назад Трамп совершил «сексуальное насилие» над Э. Джин Кэрролл",
+"outlet": "Voice of America (Russian)",
+"url": "https://www.golosameriki.com/a/trump-sexually-abused-writer-jean-carroll-jury-finds/7086035.html",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Russia & Ukraine",
+"ownership": "state-funded"
+},
+{
+"date": "2023-05-09",
+"approx": true,
+"title": "Суд присяжных в США признал Трампа виновным в сексуальном насилии",
+"outlet": "nv.ua",
+"url": "https://nv.ua/world/countries/sud-prisyazhnyh-v-ssha-priznal-trampa-vinovnym-v-seksualnom-nasilii-50323355.html",
+"cat": "news",
+"status": "unverified-blocked",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "هيئة المحلفين تحمل ترامب مسؤولية الاعتداء الجنسي على كاتبة | سكاي نيوز عربية",
+"outlet": "Sky News Arabia",
+"url": "https://www.skynewsarabia.com/amp/world/1619360-%D9%87%D9%8A%D9%8A%D9%94%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%81%D9%8A%D9%86-%D8%AA%D8%AD%D9%85%D9%84-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%85%D8%B3%D9%88%D9%94%D9%88%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1-%D8%A7%D9%84%D8%AC%D9%86%D8%B3%D9%8A-%D9%83%D8%A7%D8%AA%D8%A8%D8%A9",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Middle East"
+},
+{
+"date": "2023-05-09",
+"approx": false,
+"title": "Jury finds Trump sexually abused writer E. Jean Carroll, awards her $5 million",
+"outlet": "Gulf News",
+"url": "https://gulfnews.com/amp/gulfnews/world/americas/jury-finds-trump-sexually-abused-writer-e-jean-carroll-awards-her-5-million-1.1683659925992",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Middle East"
+},
+{
+"date": "2023-05-10",
+"approx": true,
+"title": "Trump sexual abuse verdict 'shows spiraling political polarization' - Global Times",
+"outlet": "Global Times",
+"url": "https://www.globaltimes.cn/page/202305/1290470.shtml",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Asia",
+"ownership": "state-controlled"
+},
+{
+"date": "2023-05-10",
+"approx": false,
+"title": "Суд признал Трампа виновным по делу о сексуальном насилии в отношении журналистки",
+"outlet": "UNIAN",
+"url": "https://www.unian.net/world/sud-priznal-trampa-vinovnym-po-delu-o-seksualnom-nasilii-v-otnoshenii-zhurnalistki-12250683.html",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Russia & Ukraine"
+},
+{
+"date": "2023-05-10",
+"approx": false,
+"title": "纽约陪审团裁定特朗普性虐待和诽谤女作家罪名成立",
+"outlet": "China Jiangsu Net",
+"url": "https://news.jschina.com.cn/scroll/guoji/202305/t20230510_3212324.shtml",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Asia",
+"ownership": "state-controlled"
+},
+{
+"date": "2023-05-11",
+"approx": false,
+"title": "Speaking of an Alleged Rape by Donald Trump",
+"outlet": "WhoWhatWhy",
+"url": "https://whowhatwhy.org/politics/government-integrity/speaking-of-an-alleged-rape-by-donald-trump/",
+"cat": "opinion",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-05-12",
+"approx": false,
+"title": "Fact Check: Was Donald Trump found guilty of rape?",
+"outlet": "Newsweek",
+"url": "https://www.newsweek.com/fact-check-was-donald-trump-found-guilty-rape-1799935",
+"cat": "factcheck",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-05-23",
+"approx": false,
+"title": "E. Jean Carroll aims to expand defamation lawsuit against Trump, seeking $10 million",
+"outlet": "NPR",
+"url": "https://www.npr.org/2023/05/23/1177709860/e-jean-carroll-defamation-lawsuit-trump-10-million",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-05-23",
+"approx": false,
+"title": "It's great that Trump wants to make sure E. Jean Carroll is financially secure in her later years",
+"outlet": "Reddit r/WhitePeopleTwitter",
+"url": "https://www.reddit.com/r/WhitePeopleTwitter/comments/13pndt4/its_great_that_trump_wants_to_make_sure_e_jean/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 11922,
+"comments": 696,
+"reddit_removed": true
+},
+{
+"date": "2023-07-12",
+"approx": false,
+"title": "‘I Didn’t Rape Her’: Trump Boasts About Civil Suit Verdict that Found Him Liable for Sexual Abuse of E. Jean Carroll",
+"outlet": "Reddit r/inthenews",
+"url": "https://www.reddit.com/r/inthenews/comments/14xomqk/i_didnt_rape_her_trump_boasts_about_civil_suit/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 2263,
+"comments": 173,
+"reddit_removed": true
+},
+{
+"date": "2023-07-19",
+"approx": false,
+"title": "Judge in E. Jean Carroll Case: Yes, Donald Trump Is a Rapist",
+"outlet": "The New Republic",
+"url": "https://newrepublic.com/post/174448/judge-e-jean-carroll-case-yes-donald-trump-rapist",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-07-19",
+"approx": false,
+"title": "Judge clarifies: Yes, Trump was found to have raped E. Jean Carroll",
+"outlet": "Washington Post",
+"url": "https://www.washingtonpost.com/politics/2023/07/19/trump-carroll-judge-rape/",
+"cat": "court",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260907111130/https://www.washingtonpost.com/politics/2023/07/19/trump-carroll-judge-rape/",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-07-19",
+"approx": false,
+"title": "Judge rules Trump is indeed a “rapist”",
+"outlet": "Reddit r/WhitePeopleTwitter",
+"url": "https://www.reddit.com/r/WhitePeopleTwitter/comments/153wqjc/judge_rules_trump_is_indeed_a_rapist/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "other",
+"region": "United States",
+"platform": "Reddit",
+"score": 3514,
+"comments": 53,
+"reddit_removed": false
+},
+{
+"date": "2023-07-22",
+"approx": false,
+"title": "A federal judge confirmed one of Trump’s worst labels — and the GOP didn’t blink",
+"outlet": "MS NOW (formerly MSNBC)",
+"url": "https://www.ms.now/opinion/msnbc-opinion/trump-e-jean-carroll-rape-charge-republican-reactions-rcna95585",
+"cat": "opinion",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-07-23",
+"approx": false,
+"title": "U.S. District Judge Lewis Kaplan confirmed that a jury ruled that Trump Was A Rapist.",
+"outlet": "Reddit r/WhitePeopleTwitter",
+"url": "https://www.reddit.com/r/WhitePeopleTwitter/comments/157e0s0/us_district_judge_lewis_kaplan_confirmed_that_a/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 11277,
+"comments": 213,
+"reddit_removed": false
+},
+{
+"date": "2023-08-07",
+"approx": false,
+"title": "Court tosses out Trump defamation countersuit against writer E Jean Carroll",
+"outlet": "Al Jazeera",
+"url": "https://www.aljazeera.com/news/2023/8/7/court-tosses-out-trump-defamation-countersuit-against-writer-e-jean-carroll",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "Middle East",
+"ownership": "state-funded"
+},
+{
+"date": "2023-08-07",
+"approx": true,
+"title": "Federal judge tosses Trump's defamation claim against E. Jean Carroll",
+"outlet": "CBS News",
+"url": "https://www.cbsnews.com/news/trump-e-jean-carroll-judge-defamation-lawsuit/",
+"cat": "court",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260930020118/https://www.cbsnews.com/news/trump-e-jean-carroll-judge-defamation-lawsuit/",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-08-07",
+"approx": false,
+"title": "Trump counterclaim against E. Jean Carroll dismissed, DA can get deposition",
+"outlet": "CNBC",
+"url": "https://www.cnbc.com/2023/08/07/judge-trump-deposition-in-e-jean-carroll-case-can-go-to-prosecutors.html",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-08-07",
+"approx": false,
+"title": "Judge tosses Trump's counterclaim against E. Jean Carroll, finding rape claim is 'substantially true'",
+"outlet": "NBC News",
+"url": "https://www.nbcnews.com/politics/donald-trump/judge-tosses-trumps-counterclaim-e-jean-carroll-finding-rape-claim-sub-rcna98577",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-08-07",
+"approx": false,
+"title": "A judge tossed out Trump's countersuit to E. Jean Carroll. What does this mean?",
+"outlet": "NPR",
+"url": "https://www.npr.org/2023/08/07/1192526887/e-jean-carroll-trump-defamation-lawsuit-dismissed",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-08-07",
+"approx": false,
+"title": "Judge tosses Trump's defamation suit against E. Jean Carroll",
+"outlet": "PBS NewsHour",
+"url": "https://www.pbs.org/newshour/politics/judge-tosses-trumps-defamation-suit-against-e-jean-carroll",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-08-07",
+"approx": false,
+"title": "Judge dismisses Trump's counterclaim against E. Jean Carroll in defamation case",
+"outlet": "UPI",
+"url": "https://www.upi.com/Top_News/US/2023/08/07/trump-carroll-defamation-rape-counterclaim-ruling/8031691431009/",
+"cat": "court",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20250214052926/https://www.upi.com/Top_News/US/2023/08/07/trump-carroll-defamation-rape-counterclaim-ruling/8031691431009/",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2023-08-07",
+"approx": false,
+"title": "Say it out loud MAGA, Trump is a rapist",
+"outlet": "Reddit r/WhitePeopleTwitter",
+"url": "https://www.reddit.com/r/WhitePeopleTwitter/comments/15kvwej/say_it_out_loud_maga_trump_is_a_rapist/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "other",
+"region": "United States",
+"platform": "Reddit",
+"score": 1920,
+"comments": 57,
+"reddit_removed": false
+},
+{
+"date": "2024-01-04",
+"approx": false,
+"title": "Fact Check: Do papers allege Trump and Epstein took part in sexual assault?",
+"outlet": "Newsweek",
+"url": "https://www.newsweek.com/fact-check-do-papers-allege-trump-epstein-took-part-sexual-assault-1857863",
+"cat": "factcheck",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2024-01-17",
+"approx": false,
+"title": "Mitt Romney Rips ‘Out of Touch With Reality’ Voters Who Don’t Care a Jury Found ‘Trump Raped a Woman’",
+"outlet": "Reddit r/AnythingGoesNews",
+"url": "https://www.reddit.com/r/AnythingGoesNews/comments/1999flp/mitt_romney_rips_out_of_touch_with_reality_voters/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 790,
+"comments": 218,
+"reddit_removed": false
+},
+{
+"date": "2024-01-26",
+"approx": false,
+"title": "Donald Trump ordered to pay E Jean Carroll $83.3m for defamation",
+"outlet": "Al Jazeera",
+"url": "https://www.aljazeera.com/news/2024/1/26/trump-walks-out-of-court-during-closing-arguments-in-defamation-trial",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "Middle East",
+"ownership": "state-funded"
+},
+{
+"date": "2024-01-26",
+"approx": false,
+"title": "Trump ordered to pay $83.3 million to E. Jean Carroll in defamation trial",
+"outlet": "Axios",
+"url": "https://www.axios.com/2024/01/26/trump-carroll-defamation-trial-closing-arguments",
+"cat": "court",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260605210640/https://www.axios.com/2024/01/26/trump-carroll-defamation-trial-closing-arguments",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-01-26",
+"approx": true,
+"title": "Trump must pay $83.3 million for defaming E. Jean Carroll, jury says",
+"outlet": "CBS News",
+"url": "https://www.cbsnews.com/news/trump-e-jean-carroll-trial-closing-arguments-courtroom/",
+"cat": "court",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260818011748/https://www.cbsnews.com/news/trump-e-jean-carroll-trial-closing-arguments-courtroom/",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-01-26",
+"approx": false,
+"title": "Trump ordered to pay E. Jean Carroll $83.3M in defamation damages",
+"outlet": "Washington Post",
+"url": "https://www.washingtonpost.com/politics/2024/01/26/trump-verdict-e-jean-carroll-defamation-trial/",
+"cat": "court",
+"status": "unverified-blocked",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-01-26",
+"approx": false,
+"title": "E. Jean Carroll standing with her team of lawyers after a jury ordered Trump to pay $83million",
+"outlet": "Reddit r/pics",
+"url": "https://www.reddit.com/r/pics/comments/1abuxla/e_jean_carroll_standing_with_her_team_of_lawyers/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 33933,
+"comments": 2302,
+"reddit_removed": false
+},
+{
+"date": "2024-01-27",
+"approx": false,
+"title": "Trump to appeal against New York jury’s decision in Carroll case",
+"outlet": "TASS",
+"url": "https://tass.com/world/1738081",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Russia & Ukraine",
+"ownership": "state-controlled"
+},
+{
+"date": "2024-01-28",
+"approx": false,
+"title": "MAGA IS BIG MAD THAT THEY CAN'T SPIN TRUMP'S RAPEY HISTORY",
+"outlet": "Substack (self-published)",
+"url": "https://taradublin.substack.com/p/maga-is-big-mad-that-they-cant-spin",
+"cat": "opinion",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-03-10",
+"approx": false,
+"title": "Nancy Mace defends her support for Trump after he was found liable for sexual assault",
+"outlet": "ABC News",
+"url": "https://abcnews.com/Politics/nancy-mace-defends-support-trump-after-found-liable/story?id=107964612",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-03-10",
+"approx": false,
+"title": "Former Clinton Staffer George Stephanopoulos Rape-Shames Nancy Mace Over Trump Endorsement, Gets WRECKED",
+"outlet": "NewsBusters",
+"url": "https://newsbusters.org/blogs/nb/jorge-bonilla/2024/03/10/former-clinton-staffer-george-stephanopoulos-rape-shames-nancy",
+"cat": "opinion",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-03-10",
+"approx": false,
+"title": "Stephanopoulos grills GOP Rep. Nancy Mace over endorsing Trump",
+"outlet": "RealClearPolitics",
+"url": "https://www.realclearpolitics.com/video/2024/03/10/stephanopoulos_grills_gop_rep_nancy_mace_why_are_you_endorsing_someone_found_liable_for_rape.html",
+"cat": "news",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20241231075517/https://www.realclearpolitics.com/video/2024/03/10/stephanopoulos_grills_gop_rep_nancy_mace_why_are_you_endorsing_someone_found_liable_for_rape.html",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-03-12",
+"approx": false,
+"title": "Nancy Mace and George Stephanopoulos clash over Trump on ABC",
+"outlet": "Axios",
+"url": "https://www.axios.com/2024/03/12/nancy-mace-george-stephanopoulos-trump-abc",
+"cat": "news",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260807214546/https://www.axios.com/2024/03/12/nancy-mace-george-stephanopoulos-trump-abc",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-07-04",
+"approx": false,
+"title": "Donald Trump, Katie Johnson allegations: Everything we know",
+"outlet": "Newsweek",
+"url": "https://www.newsweek.com/donald-trump-katie-johnson-allegations-sexual-assault-case-dismissed-1921051",
+"cat": "factcheck",
+"status": "live",
+"topic": "suits2016",
+"region": "United States"
+},
+{
+"date": "2024-07-31",
+"approx": false,
+"title": "Judge in E. Jean Carroll Case: Yes, Donald Trump Is a Rapist",
+"outlet": "Reddit r/inthenews",
+"url": "https://www.reddit.com/r/inthenews/comments/1egoo45/judge_in_e_jean_carroll_case_yes_donald_trump_is/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 4157,
+"comments": 124,
+"reddit_removed": false
+},
+{
+"date": "2024-09-24",
+"approx": false,
+"title": "Trump Faces Renewed Scrutiny Over Allegations of Raping a 13-Year-Old Girl",
+"outlet": "Reddit r/AnythingGoesNews",
+"url": "https://www.reddit.com/r/AnythingGoesNews/comments/1foa9w3/trump_faces_renewed_scrutiny_over_allegations_of/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "other",
+"region": "United States",
+"platform": "Reddit",
+"score": 35625,
+"comments": 1800,
+"reddit_removed": false
+},
+{
+"date": "2024-09-24",
+"approx": false,
+"title": "Donald Trump, accused by Katie Johnson of raping her at Epstein place when she was 13, Maga republican want her to keep shut.",
+"outlet": "Reddit r/the_everything_bubble",
+"url": "https://www.reddit.com/r/the_everything_bubble/comments/1foelw8/donald_trump_accused_by_katie_johnson_of_raping/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 8329,
+"comments": 501,
+"reddit_removed": false
+},
+{
+"date": "2024-09-28",
+"approx": false,
+"title": "No One Cares About the 67 Women Trump Molested and Raped",
+"outlet": "Reddit r/WomenInNews",
+"url": "https://www.reddit.com/r/WomenInNews/comments/1fr5dwm/no_one_cares_about_the_67_women_trump_molested/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "other",
+"region": "United States",
+"platform": "Reddit",
+"score": 8478,
+"comments": 398,
+"reddit_removed": false
+},
+{
+"date": "2024-11-17",
+"approx": false,
+"title": "An Adjudicated Rapist in the White House",
+"outlet": "Common Dreams",
+"url": "https://www.commondreams.org/opinion/trump-adjudicated-rapist",
+"cat": "opinion",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-12-14",
+"approx": false,
+"title": "ABC agrees to pay $15 million to Trump's presidential library to settle defamation lawsuit",
+"outlet": "PBS NewsHour",
+"url": "https://www.pbs.org/newshour/politics/abc-agrees-to-pay-15-million-to-trumps-presidential-library-to-settle-defamation-lawsuit",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-12-15",
+"approx": false,
+"title": "ABC News to give $15M to Trump presidential library to settle defamation lawsuit | CBC News",
+"outlet": "CBC",
+"url": "https://www.cbc.ca/news/world/trump-defamation-lawsuit-settlement-abc-news-1.7411068",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "Canada",
+"ownership": "state-funded"
+},
+{
+"date": "2024-12-16",
+"approx": false,
+"title": "To settle lawsuit, ABC agrees to give $15 million to Trump's presidential library",
+"outlet": "NPR",
+"url": "https://www.npr.org/2024/12/16/nx-s1-5229585/to-settle-lawsuit-abc-agrees-to-give-15-million-to-trumps-presidential-library",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-12-16",
+"approx": true,
+"title": "Why did ABC News settle a lawsuit with Donald Trump?",
+"outlet": "Poynter",
+"url": "https://www.poynter.org/commentary/2024/abc-news-defamation-settlement-trump-rape/",
+"cat": "opinion",
+"status": "unverified-blocked",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-12-30",
+"approx": false,
+"title": "Federal Appeals Court Upholds Sexual Abuse And Defamation Verdict Against Donald Trump In E. Jean Carroll Case",
+"outlet": "Deadline",
+"url": "https://deadline.com/2024/12/trump-sexual-abuse-defamation-verdict-appeal-1236243639/",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-12-30",
+"approx": false,
+"title": "Appeals court upholds $5 million award in sexual abuse verdict against President-elect Donald Trump",
+"outlet": "Fortune",
+"url": "https://fortune.com/2024/12/30/donald-trump-sexual-abuse-case-appeals-court-5-million-award/",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-12-30",
+"approx": false,
+"title": "Federal appeals court upholds sexual abuse verdict against Trump",
+"outlet": "CNN",
+"url": "https://www.cnn.com/2024/12/30/politics/federal-appeals-court-upholds-sexual-abuse-case-against-trump",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-12-30",
+"approx": false,
+"title": "Trump Loses E. Jean Carroll Appeal: Court Upholds $5 Million Verdict For Defamation, Sexual Abuse",
+"outlet": "Forbes",
+"url": "https://www.forbes.com/sites/conormurray/2024/12/30/trump-loses-e-jean-carroll-appeal-court-upholds-5-million-verdict-for-defamation-sexual-abuse/",
+"cat": "court",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260528171433/https://www.forbes.com/sites/conormurray/2024/12/30/trump-loses-e-jean-carroll-appeal-court-upholds-5-million-verdict-for-defamation-sexual-abuse/",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-12-30",
+"approx": false,
+"title": "Court rejects Trump appeal in E. Jean Carroll sexual abuse and defamation case",
+"outlet": "NPR",
+"url": "https://www.npr.org/2024/12/30/nx-s1-5243228/federal-appeal-trump-e-jean-carroll",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-12-30",
+"approx": false,
+"title": "$5 million verdict in sexual abuse case against President-elect Donald Trump upheld by appeals court",
+"outlet": "PBS NewsHour",
+"url": "https://www.pbs.org/newshour/politics/5-million-verdict-in-sexual-abuse-case-against-president-elect-donald-trump-upheld-by-appeals-court",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-12-30",
+"approx": false,
+"title": "Trump loses appeal in $5 million E. Jean Carroll defamation, sexual abuse case",
+"outlet": "Washington Post",
+"url": "https://www.washingtonpost.com/national-security/2024/12/30/trump-appeal-e-jean-carroll-defamation-sexual-abuse/",
+"cat": "court",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20250726031638/https://www.washingtonpost.com/national-security/2024/12/30/trump-appeal-e-jean-carroll-defamation-sexual-abuse/",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2024-12-30",
+"approx": true,
+"title": "محكمة استئناف فيدرالية تؤيد حكما بإلزام ترامب دفع 5 ملايين دولار في قضية اعتداء جنسي",
+"outlet": "France 24",
+"url": "https://www.france24.com/ar/%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7/20241230-%D9%85%D8%AD%D9%83%D9%85%D8%A9-%D8%A7%D8%B3%D8%AA%D8%A6%D9%86%D8%A7%D9%81-%D9%81%D8%AF%D8%B1%D8%A7%D9%84%D9%8A%D8%A9-%D8%AA%D8%A4%D9%8A%D8%AF-%D8%AD%D9%83%D9%85%D8%A7-%D8%A8%D8%A5%D9%84%D8%B2%D8%A7%D9%85-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D8%AF%D9%81%D8%B9-5-%D9%85%D9%84%D8%A7%D9%8A%D9%8A%D9%86-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%81%D9%8A-%D9%82%D8%B6%D9%8A%D8%A9-%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1-%D8%AC%D9%86%D8%B3%D9%8A",
+"cat": "news",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260129072336/https://www.france24.com/ar/%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7/20241230-%D9%85%D8%AD%D9%83%D9%85%D8%A9-%D8%A7%D8%B3%D8%AA%D8%A6%D9%86%D8%A7%D9%81-%D9%81%D8%AF%D8%B1%D8%A7%D9%84%D9%8A%D8%A9-%D8%AA%D8%A4%D9%8A%D8%AF-%D8%AD%D9%83%D9%85%D8%A7-%D8%A8%D8%A5%D9%84%D8%B2%D8%A7%D9%85-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D8%AF%D9%81%D8%B9-5-%D9%85%D9%84%D8%A7%D9%8A%D9%8A%D9%86-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%81%D9%8A-%D9%82%D8%B6%D9%8A%D8%A9-%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1-%D8%AC%D9%86%D8%B3%D9%8A",
+"topic": "carroll",
+"region": "Europe",
+"ownership": "state-funded"
+},
+{
+"date": "2024-12-30",
+"approx": false,
+"title": "Appeals court upholds verdict finding Trump liable for sexually abusing E. Jean Carroll",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/1hppuda/appeals_court_upholds_verdict_finding_trump/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 1214,
+"comments": 107,
+"reddit_removed": false
+},
+{
+"date": "2024-12-31",
+"approx": false,
+"title": "Sexueller Übergriff und Verleumdung: Trump scheitert mit Berufung",
+"outlet": "taz",
+"url": "https://taz.de/Sexueller-Uebergriff-und-Verleumdung/!6059446/",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Europe"
+},
+{
+"date": "2024-12-31",
+"approx": false,
+"title": "Trump agresseur sexuel d'une autrice : le verdict confirmé en appel",
+"outlet": "ActuaLitté",
+"url": "https://actualitte.com/article/121156/droit-justice/trump-agresseur-sexuel-d-une-autrice-le-verdict-confirme-en-appel",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Europe"
+},
+{
+"date": "2025-01-04",
+"approx": false,
+"title": "特朗普上台在即，美国联邦法院判了：性侵成立必须赔偿500万美元",
+"outlet": "Tencent News",
+"url": "https://news.qq.com/rain/a/20250104A03JY000",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Asia"
+},
+{
+"date": "2025-06-15",
+"approx": false,
+"title": "The Case That Slipped Through.... Trump, Epstein, and the Child Rape Lawsuit the Media Buried",
+"outlet": "Substack (self-published)",
+"url": "https://aaronoleston.substack.com/p/the-case-that-slipped-through-trump",
+"cat": "opinion",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2025-06-19",
+"approx": false,
+"title": "Appeals court says DOJ cannot represent Trump in appeal of E. Jean Carroll case",
+"outlet": "Reddit r/politics",
+"url": "https://www.reddit.com/r/politics/comments/1lf1k51/appeals_court_says_doj_cannot_represent_trump_in/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 16249,
+"comments": 354,
+"reddit_removed": false
+},
+{
+"date": "2025-07-19",
+"approx": false,
+"title": "Epstein and Trump: 20 years of sex trafficking and pedophilia",
+"outlet": "Reddit r/NoFilterNews",
+"url": "https://www.reddit.com/r/NoFilterNews/comments/1m44nzv/epstein_and_trump_20_years_of_sex_trafficking_and/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 23090,
+"comments": 379,
+"reddit_removed": false
+},
+{
+"date": "2025-07-23",
+"approx": false,
+"title": "Trump's favorite lines of defense aren't working in the Epstein controversy",
+"outlet": "MS NOW (formerly MSNBC)",
+"url": "https://www.ms.now/opinion/msnbc-opinion/trump-epstein-files-conspiracy-controversy-defense-arguments-maga-rcna220009",
+"cat": "opinion",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2025-07-25",
+"approx": false,
+"title": "Trump is not going to beat pedophilia suspicions by calling in favors from nation’s most notorious living pedophile",
+"outlet": "The Editorial Board",
+"url": "https://www.editorialboard.com/trump-is-not-going-to-beat-pedophilia-suspicions-by-calling-in-favors-from-nations-most-notorious-living-pedophile/",
+"cat": "opinion",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2025-09-08",
+"approx": false,
+"title": "Trump $83 Million Carroll Defamation Verdict Survives Appeal",
+"outlet": "Bloomberg",
+"url": "https://www.bloomberg.com/news/articles/2025-09-08/trump-s-83-3-million-carroll-defamation-verdict-survives-appeal",
+"cat": "court",
+"status": "unverified-blocked",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2025-09-08",
+"approx": false,
+"title": "Trump fails to overturn E. Jean Carroll's $83.3 million verdict",
+"outlet": "Reddit r/law",
+"url": "https://www.reddit.com/r/law/comments/1nbp2bo/trump_fails_to_overturn_e_jean_carrolls_833/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 49365,
+"comments": 1033,
+"reddit_removed": false
+},
+{
+"date": "2025-09-11",
+"approx": true,
+"title": "Call it sexual abuse or rape, either way it was an ignominious use of power",
+"outlet": "Daily Journal",
+"url": "https://www.dailyjournal.com/article/373941-call-it-sexual-abuse-or-rape-either-way-it-was-an-ignominious-use-of-power",
+"cat": "opinion",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20250911083241/https://www.dailyjournal.com/article/373941-call-it-sexual-abuse-or-rape-either-way-it-was-an-ignominious-use-of-power",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2025-11-12",
+"approx": false,
+"title": "Epstein wrote that Trump knew of sexual abuse but didn't participate",
+"outlet": "Washington Post",
+"url": "https://www.washingtonpost.com/politics/2025/11/12/house-democrats-release-epstein-email-that-claimed-trump-spent-hours-with-victim/",
+"cat": "news",
+"status": "unverified-blocked",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2025-11-12",
+"approx": false,
+"title": "House Oversight Committee Releases Jeffrey Epstein Email Correspondence, Raising Questions About White House Coverup of Epstein Files | The U.S. House Committee on Oversight",
+"outlet": "House Oversight Democrats",
+"url": "https://oversightdemocrats.house.gov/news/press-releases/house-oversight-committee-releases-jeffrey-epstein-email-correspondence-raising",
+"cat": "opinion",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2025-11-12",
+"approx": false,
+"title": "Epstein wrote Trump \"knew about the girls,\" newly released emails show",
+"outlet": "Axios",
+"url": "https://www.axios.com/2025/11/12/epstein-emails-trump-house-oversight-ghislaine",
+"cat": "news",
+"status": "unverified-blocked",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2025-11-12",
+"approx": false,
+"title": "Epstein email says Trump 'knew about the girls' as White House calls its release a Democratic smear",
+"outlet": "Fortune",
+"url": "https://fortune.com/2025/11/12/house-democrats-over-sight-committee-jeffrey-epstein-donald-trump-ghislaine-maxwell/",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2025-11-12",
+"approx": false,
+"title": "Congress Publishes Epstein Emails Quoting “Trump Knew About the Girls”",
+"outlet": "Substack (self-published)",
+"url": "https://theintellectualistofficial.substack.com/p/congress-publishes-epstein-emails",
+"cat": "opinion",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2025-11-13",
+"approx": false,
+"title": "House Oversight Committee released Epstein email alleging Trump",
+"outlet": "Snopes",
+"url": "https://www.snopes.com/fact-check/epstein-email-trump-knew-girls/",
+"cat": "factcheck",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2025-11-13",
+"approx": false,
+"title": "Epstein in newly released emails: Trump ‘knew about the girls’",
+"outlet": "MS NOW (formerly MSNBC)",
+"url": "https://www.ms.now/news/epstein-new-emails-trump-knew-girls-rcna243437",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2025-12-23",
+"approx": false,
+"title": "‘He raped me’: New trove of Epstein files reveals why Trump tried to bury them",
+"outlet": "Press TV",
+"url": "https://www.presstv.ir/Detail/2025/12/23/761165/Jeffrey-Epstein-Donald-Trump-rape-allegations-social-media-reactions",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "Middle East",
+"ownership": "state-controlled"
+},
+{
+"date": "2026-01-05",
+"approx": false,
+"title": "Fact Check: Unverified FBI tip claims Trump witnessed Epstein victim's baby being killed, dumped in Lake Michigan",
+"outlet": "Yahoo News",
+"url": "https://www.yahoo.com/news/articles/fact-check-unverified-fbi-tip-030000451.html",
+"cat": "factcheck",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-01-29",
+"approx": false,
+"title": "Beatrice Keul, former Miss Switzerland candidate, alleged Trump & Epstein victim",
+"outlet": "Reddit r/Epstein",
+"url": "https://www.reddit.com/r/Epstein/comments/1qqdii3/beatrice_keul_former_miss_switzerland_candidate/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 456,
+"comments": 47,
+"reddit_removed": false
+},
+{
+"date": "2026-01-30",
+"approx": false,
+"title": "Explosive new Epstein files reveal Trump raped 13-year-old girl, murdered newborn",
+"outlet": "Press TV",
+"url": "https://www.presstv.ir/Detail/2026/01/30/763226/Trump-rape-Epstein-girl-new-files-DOJ",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "Middle East",
+"ownership": "state-controlled"
+},
+{
+"date": "2026-01-30",
+"approx": false,
+"title": "'Damaging' Epstein Files Of 'Calendar Girls' Claim Against Trump Vanish Mysteriously, But Screenshots Go Viral",
+"outlet": "Yahoo News",
+"url": "https://www.yahoo.com/news/articles/damaging-epstein-files-calendar-girls-221037221.html",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-01-31",
+"approx": false,
+"title": "What’s inside the latest Epstein files released by the Justice Department",
+"outlet": "CNN",
+"url": "https://edition.cnn.com/2026/01/31/politics/jeffrey-epstein-files-release-doj",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-01-31",
+"approx": false,
+"title": "Analysis: 5 early takeaways from the DOJ’s big Epstein files drop",
+"outlet": "CNN",
+"url": "https://www.cnn.com/2026/01/30/politics/takeaways-epstein-files-release",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-01-31",
+"approx": false,
+"title": "What 3 million new documents tell us about Trump’s ties to Jeffrey Epstein",
+"outlet": "CNN",
+"url": "https://www.cnn.com/2026/01/31/politics/new-documents-trump-epstein",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-01-31",
+"approx": false,
+"title": "Fresh Epstein files reference Trump, Gates, Musk, Branson and other notable names",
+"outlet": "Malay Mail",
+"url": "https://www.malaymail.com/news/world/2026/01/31/fresh-epstein-files-reference-trump-gates-musk-branson-and-other-notable-names/207514",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "Asia"
+},
+{
+"date": "2026-02-19",
+"approx": false,
+"title": "CMV: Donald Trump is a Pedophile.",
+"outlet": "Reddit r/changemyview",
+"url": "https://www.reddit.com/r/changemyview/comments/1r8pold/cmv_donald_trump_is_a_pedophile/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "epstein",
+"region": "United States",
+"platform": "Reddit",
+"score": 814,
+"comments": 495,
+"reddit_removed": false
+},
+{
+"date": "2026-02-24",
+"approx": false,
+"title": "Epstein files: DOJ withheld documents about claim Trump sexually abused minor, MS NOW reports",
+"outlet": "CNBC",
+"url": "https://www.cnbc.com/2026/02/24/epstein-trump-doj-garcia.html",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-02-24",
+"approx": false,
+"title": "NPR: DOJ Fails to Release Epstein Files Related to Allegations That Trump Sexually Abused a Minor",
+"outlet": "Democracy Now!",
+"url": "https://www.democracynow.org/2026/2/24/headlines/npr_doj_fails_to_release_epstein_files_related_to_allegations_that_trump_sexually_abused_a_minor",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-02-24",
+"approx": false,
+"title": "Justice Department withheld and removed some Epstein files related to Trump",
+"outlet": "NPR",
+"url": "https://www.npr.org/2026/02/24/nx-s1-5723968/epstein-files-trump-accusation-maxwell",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-02-24",
+"approx": false,
+"title": "Justice Department withheld and removed some Epstein files related to Trump",
+"outlet": "OPB",
+"url": "https://www.opb.org/article/2026/02/24/doj-removed-withheld-epstein-files-related-to-accusations-about-trump/",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-02-25",
+"approx": true,
+"title": "US Justice Department withheld allegations against Trump from Epstein files, NPR finds",
+"outlet": "Times of Israel",
+"url": "https://www.timesofisrael.com/us-justice-department-withheld-allegations-against-trump-from-epstein-files-npr-finds/",
+"cat": "news",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260307005920/https://www.timesofisrael.com/us-justice-department-withheld-allegations-against-trump-from-epstein-files-npr-finds/",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-02-26",
+"approx": false,
+"title": "Do missing Epstein documents show Trump is covering up sexual assault? It sure looks like it",
+"outlet": "San Francisco Chronicle",
+"url": "https://www.sfchronicle.com/opinion/openforum/article/trump-epstein-doj-fbi-pam-bondi-pedophile-21942879.php",
+"cat": "opinion",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-02-27",
+"approx": false,
+"title": "Fact Check: FBI tip claims Trump witnessed Epstein victim's baby being killed, dumped in Lake Michigan. It remains unverified",
+"outlet": "Yahoo News",
+"url": "https://www.yahoo.com/news/articles/fact-check-fbi-tip-claims-235800959.html",
+"cat": "factcheck",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-03-05",
+"approx": false,
+"title": "Justice Department publishes some missing Epstein files related to Trump",
+"outlet": "NPR",
+"url": "https://www.npr.org/2026/03/05/nx-s1-5737562/justice-department-missing-epstein-files-trump",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-03-06",
+"approx": true,
+"title": "Missing Epstein files",
+"outlet": "LAist",
+"url": "https://laist.com/brief/news/justice-department-publishes-some-missing-epstein-files-related-to-trump",
+"cat": "news",
+"status": "live",
+"archive": "http://web.archive.org/web/20260306192350/https://laist.com/brief/news/justice-department-publishes-some-missing-epstein-files-related-to-trump",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-03-06",
+"approx": false,
+"title": "DoJ releases Epstein files containing uncorroborated abuse allegations against Trump",
+"outlet": "Yahoo News",
+"url": "https://www.yahoo.com/news/articles/doj-releases-epstein-files-containing-155652573.html",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-03-06",
+"approx": true,
+"title": "Departamento de Justicia de EE. UU. publica algunos archivos de Epstein con acusaciones contra Trump",
+"outlet": "France 24",
+"url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20260306-departamento-de-justicia-de-ee-uu-publica-archivos-de-epstein-con-acusaciones-contra-trump",
+"cat": "news",
+"status": "unverified-blocked",
+"archive": "http://web.archive.org/web/20260901081417/https://www.france24.com/es/ee-uu-y-canad%C3%A1/20260306-departamento-de-justicia-de-ee-uu-publica-archivos-de-epstein-con-acusaciones-contra-trump",
+"topic": "epstein",
+"region": "Europe",
+"ownership": "state-funded"
+},
+{
+"date": "2026-03-06",
+"approx": false,
+"title": "Departamento de Justicia de EE.UU. divulga nuevos archivos del caso Epstein con menciones a Trump",
+"outlet": "Emol",
+"url": "https://www.emol.com/noticias/Internacional/2026/03/06/1193568/trump-acusaciones-archivos-caso-epstein.html",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "Latin America"
+},
+{
+"date": "2026-03-06",
+"approx": false,
+"title": "EE. UU. divulga entrevistas del FBI que incriminarían a Trump por presunta agresión contra menor en caso Epstein",
+"outlet": "La República (Peru)",
+"url": "https://larepublica.pe/mundo/2026/03/06/estados-unidos-divulga-entrevistas-del-fbi-que-incriminarian-a-trump-por-presunta-agresion-contra-menor-en-caso-epstein-235230",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "Latin America"
+},
+{
+"date": "2026-03-06",
+"approx": false,
+"title": "Publican gráfica acusación de supuesto abuso sexual de Donald Trump contra una menor - Prensa Arizona",
+"outlet": "Prensa Arizona",
+"url": "https://prensaarizona.com/publican-grafica-acusacion-de-supuesto-abuso-sexual-de-donald-trump-contra-una-menor/",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2026-03-07",
+"approx": false,
+"title": "Justice Department Releases Missing Epstein Files Containing Sexual Assault Allegations Against Donald Trump in the 1980s",
+"outlet": "Newsgram",
+"url": "https://www.newsgram.com/america/2026/03/07/doj-releases-missing-epstein-files-trump-allegations",
+"cat": "news",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-04-29",
+"approx": false,
+"title": "No en banc in Trump appeals of E. Jean Carroll verdict, $83 million judgment",
+"outlet": "Courthouse News",
+"url": "https://courthousenews.com/no-en-banc-in-trump-appeals-of-e-jean-carroll-verdict-83-million-judgment/",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2026-05-28",
+"approx": false,
+"title": "Timeline of E. Jean Carroll's legal battles with Trump",
+"outlet": "Newsweek",
+"url": "https://www.newsweek.com/timeline-e-jean-carroll-legal-battles-with-donald-trump-doj-investigation-12002524",
+"cat": "factcheck",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2026-05-28",
+"approx": false,
+"title": "Justicia de EE.UU. inicia investigación contra escritora que acusó a Trump de agresión sexual",
+"outlet": "RT (Spanish)",
+"url": "https://actualidad.rt.com/actualidad/607526-eeuu-investigacion-escritora-acuso-trump-agresion-sexual",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Russia & Ukraine",
+"ownership": "state-controlled"
+},
+{
+"date": "2026-06-26",
+"approx": false,
+"title": "Judge orders DOJ to turn over some unredacted Epstein files",
+"outlet": "ABC News",
+"url": "https://abcnews.com/Politics/judge-orders-doj-turn-unredacted-epstein-files/story?id=134228532",
+"cat": "court",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-06-29",
+"approx": false,
+"title": "Trump reacciona al rechazo de su apelación en caso de agresión sexual y difamación",
+"outlet": "RT (Spanish)",
+"url": "https://actualidad.rt.com/actualidad/613909-trump-reacciona-rechazo-apelacion-caso",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Russia & Ukraine",
+"ownership": "state-controlled"
+},
+{
+"date": "2026-06-29",
+"approx": false,
+"title": "Corte Suprema de EE.UU. rechaza la apelación de Trump sobre un veredicto de agresión sexual",
+"outlet": "RT (Spanish)",
+"url": "https://actualidad.rt.com/actualidad/613885-corte-suprema-eeuu-rechazar-apelacion",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Russia & Ukraine",
+"ownership": "state-controlled"
+},
+{
+"date": "2026-06-29",
+"approx": false,
+"title": "Supreme Court rejects Trump bid to appeal E. Jean Carroll $5 million verdict",
+"outlet": "Reddit r/news",
+"url": "https://www.reddit.com/r/news/comments/1uisrxz/supreme_court_rejects_trump_bid_to_appeal_e_jean/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 19216,
+"comments": 509,
+"reddit_removed": true
+},
+{
+"date": "2026-06-30",
+"approx": false,
+"title": "最高法院驳回上诉，特朗普需向性侵案受害者卡罗尔支付500万美元",
+"outlet": "Sohu",
+"url": "https://www.sohu.com/a/1043549637_122499130",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Asia"
+},
+{
+"date": "2026-07-08",
+"approx": false,
+"title": "حكم قضائي يلزم ترامب بدفع أكثر من 5 ملايين دولار لـ إي جين كارول بتهم \"الاعتداء الجنسي والتشهير\"",
+"outlet": "RT Arabic",
+"url": "https://rtarabic.com/world/1808455-%D8%AD%D9%83%D9%85-%D9%82%D8%B6%D8%A7%D8%A6%D9%8A-%D9%8A%D9%84%D8%B2%D9%85-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D8%A8%D8%AF%D9%81%D8%B9-5-%D9%85%D9%84%D8%A7%D9%8A%D9%8A%D9%86-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%84%D8%A5%D9%8A-%D8%AC%D9%8A%D9%86-%D9%83%D8%A7%D8%B1%D9%88%D9%84-%D8%A8%D8%AA%D9%87%D9%85-%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1-%D8%A7%D9%84%D8%AC%D9%86%D8%B3%D9%8A-%D9%88%D8%A7%D9%84%D8%AA%D8%B4%D9%87%D9%8A%D8%B1/",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Russia & Ukraine",
+"ownership": "state-controlled"
+},
+{
+"date": "2026-07-14",
+"approx": false,
+"title": "E. Jean Carroll receives $5.6M from Trump in sex abuse, defamation case",
+"outlet": "CNBC",
+"url": "https://www.cnbc.com/2026/07/14/trump-e-jean-carroll-sex-abuse-case.html",
+"cat": "court",
+"status": "live",
+"topic": "carroll",
+"region": "United States"
+},
+{
+"date": "2026-07-14",
+"approx": false,
+"title": "Donald Trump, reconnu coupable d’agression sexuelle, a versé 5 millions de dollars à la journaliste Jean Carroll - RTBF Actus",
+"outlet": "RTBF",
+"url": "https://www.rtbf.be/article/donald-trump-reconnu-coupable-d-agression-sexuelle-a-l-encontre-de-la-journaliste-e-jean-carroll-lui-a-verse-5-millions-de-dollars-11757828",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Europe",
+"ownership": "state-funded"
+},
+{
+"date": "2026-07-14",
+"approx": false,
+"title": "Procès civil pour agression sexuelle | Trump a versé les 5 millions de dollars à l’autrice E. Jean Carroll",
+"outlet": "La Presse",
+"url": "https://www.lapresse.ca/international/etats-unis/2026-07-14/proces-civil-pour-agression-sexuelle/trump-a-verse-les-5-millions-de-dollars-a-l-autrice-e-jean-carroll.php",
+"cat": "news",
+"status": "live",
+"topic": "carroll",
+"region": "Canada"
+},
+{
+"date": "2026-07-14",
+"approx": false,
+"title": "E. Jean Carroll finally gets Trump’s $5 million — plus interest",
+"outlet": "Reddit r/law",
+"url": "https://www.reddit.com/r/law/comments/1uwba19/e_jean_carroll_finally_gets_trumps_5_million_plus/",
+"cat": "forum",
+"status": "live-unchecked",
+"topic": "carroll",
+"region": "United States",
+"platform": "Reddit",
+"score": 21779,
+"comments": 410,
+"reddit_removed": false
+},
+{
+"date": "2026-08-25",
+"approx": false,
+"title": "The MAGA minions protect the ‘Epstein class’",
+"outlet": "Boston Globe",
+"url": "https://www.bostonglobe.com/2026/08/25/opinion/trump-epstein-maga-pedophiles/",
+"cat": "opinion",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-09-17",
+"approx": false,
+"title": "Reagan-Appointed Judge Issues Epstein Files Deadline and Warning to Trump's DOJ",
+"outlet": "Newsweek",
+"url": "https://www.newsweek.com/reagan-appointed-judge-issues-epstein-files-deadline-to-trumps-doj-12457462",
+"cat": "court",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-09-18",
+"approx": false,
+"title": "Judge Orders Blanche to Turn Over FBI Notes From Epstein Interviews",
+"outlet": "GV Wire",
+"url": "https://gvwire.com/2026/09/18/judge-orders-blanche-to-turn-over-fbi-notes-from-epstein-interviews/",
+"cat": "court",
+"status": "unverified-blocked",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-09-18",
+"approx": false,
+"title": "Judge Orders DOJ to Turn Over FBI Notes on Woman’s Claim Trump Sexually Assaulted Her as a Teen | Law Commentary",
+"outlet": "Law Commentary",
+"url": "https://www.lawcommentary.com/articles/judge-doj-fbi-notes-trump-teen-sexual-assault-claim",
+"cat": "court",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+},
+{
+"date": "2026-09-30",
+"approx": false,
+"title": "Trump’s armor finally cracking — and not for the reason you think: analysis",
+"outlet": "AlterNet",
+"url": "https://alternet.org/trump-epstein-midterms",
+"cat": "opinion",
+"status": "live",
+"topic": "epstein",
+"region": "United States"
+}
+]</script>
+<script id="evdata" type="application/json">[
+ {
+  "date": "2016-04-26",
+  "label": "First 2016 lawsuit filed in California (5:16-cv-00797) alleging rape of a 13-year-old in 1994",
+  "kind": "filing",
+  "src": "Complaint, court docket (CourtListener)",
+  "url": "https://www.courtlistener.com/docket/4154484/1/katie-johnson-v-donald-j-trump/"
+ },
+ {
+  "date": "2016-05-02",
+  "label": "California case dismissed: complaint fails to state a federal claim (a legal-sufficiency ruling, not a finding on the facts)",
+  "kind": "ruling",
+  "src": "Order, C.D. Cal. Doc 6 (CourtListener)",
+  "url": "https://www.courtlistener.com/docket/4154484/6/katie-johnson-v-donald-j-trump/"
+ },
+ {
+  "date": "2016-06-20",
+  "label": "Doe v. Trump & Epstein filed, S.D.N.Y. 1:16-cv-04642, with two sworn declarations",
+  "kind": "filing",
+  "src": "Court docket 1:16-cv-04642 (CourtListener)",
+  "url": "https://www.courtlistener.com/docket/4357335/1/doe-v-trump/"
+ },
+ {
+  "date": "2016-09-30",
+  "label": "Case refiled in New York (1:16-cv-07673) with three sworn declarations, one from a woman who says she was told of it in 1994-95",
+  "kind": "filing",
+  "src": "Docket 1:16-cv-07673, Docs 1 and 4 (CourtListener)",
+  "url": "https://www.courtlistener.com/docket/4524664/4/doe-v-trump/"
+ },
+ {
+  "date": "2016-11-04",
+  "label": "Refiled New York suit (1:16-cv-07673) dropped by the plaintiff; no ruling on the merits, no reason stated",
+  "kind": "ruling",
+  "src": "Docket 1:16-cv-07673, Doc 15 (CourtListener)",
+  "url": "https://www.courtlistener.com/docket/4524664/15/doe-v-trump/"
+ },
+ {
+  "date": "2019-07-08",
+  "label": "FBI tip line receives a second-hand report alleging abuse of a minor by Trump in the 1980s; four FBI interviews follow",
+  "kind": "agency",
+  "src": "FBI intake, EFTA02858497",
+  "url": "https://www.justice.gov/epstein/files/DataSet%2012/EFTA02858497.pdf"
+ },
+ {
+  "date": "2019-11-04",
+  "label": "Carroll sues Trump for defamation over his June 2019 denials (Carroll I)",
+  "kind": "filing",
+  "src": "CourtListener docket 20-cv-7311",
+  "url": "https://www.courtlistener.com/docket/18418220/carroll-v-trump/"
+ },
+ {
+  "date": "2022-11-24",
+  "label": "Carroll sues for battery under New York's Adult Survivors Act (Carroll II)",
+  "kind": "filing",
+  "src": "CourtListener docket 22-cv-10016",
+  "url": "https://www.courtlistener.com/docket/65895581/carroll-v-trump/"
+ },
+ {
+  "date": "2023-05-09",
+  "label": "Civil jury: sexual abuse YES, rape (NY Penal Law definition) NO; $5M total",
+  "kind": "ruling",
+  "src": "Verdict, Carroll II Dkt 174",
+  "url": "https://www.courtlistener.com/docket/65895581/174/carroll-v-trump/"
+ },
+ {
+  "date": "2023-07-19",
+  "label": "Judge Kaplan denies new trial; writes the jury 'implicitly found' forcible digital penetration",
+  "kind": "ruling",
+  "src": "Memorandum opinion, Carroll II Dkt 212",
+  "url": "https://www.courtlistener.com/docket/65895581/212/carroll-v-trump/"
+ },
+ {
+  "date": "2023-08-07",
+  "label": "Trump's defamation counterclaim dismissed; court holds Carroll's 'rape' accusations substantially true",
+  "kind": "ruling",
+  "src": "Memorandum opinion, Carroll I Dkt 200",
+  "url": "https://www.courtlistener.com/docket/18418220/200/carroll-v-trump/"
+ },
+ {
+  "date": "2024-01-26",
+  "label": "Damages jury awards Carroll $83.3M for Trump's 2019 statements",
+  "kind": "ruling",
+  "src": "Verdict form, Carroll I Dkt 280",
+  "url": "https://www.courtlistener.com/docket/18418220/280/carroll-v-trump/"
+ },
+ {
+  "date": "2024-12-30",
+  "label": "Second Circuit affirms the Carroll II verdict",
+  "kind": "ruling",
+  "src": "2d Cir. No. 23-793 opinion",
+  "url": "https://ww3.ca2.uscourts.gov/decisions/OPN/23-793_opn.pdf"
+ },
+ {
+  "date": "2025-07-07",
+  "label": "DOJ/FBI memo: no 'client list'; no evidence to predicate investigation of uncharged third parties",
+  "kind": "agency",
+  "src": "DOJ/FBI memorandum",
+  "url": "https://www.justice.gov/opa/media/1407001/dl?inline="
+ },
+ {
+  "date": "2025-09-08",
+  "label": "Second Circuit affirms the $83.3M judgment (amended opinion)",
+  "kind": "ruling",
+  "src": "2d Cir. No. 24-644 opinion",
+  "url": "https://ww3.ca2.uscourts.gov/decisions/OPN/24-644_2_opn.pdf"
+ },
+ {
+  "date": "2026-01-30",
+  "label": "DOJ releases ~3.5M pages; says some claims against Trump in them are 'unfounded and false'",
+  "kind": "agency",
+  "src": "DOJ press release 26-84",
+  "url": "https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files"
+ },
+ {
+  "date": "2026-02-25",
+  "label": "House Oversight ranking member says DOJ withheld FBI interviews of a Trump accuser",
+  "kind": "agency",
+  "src": "Rep. Garcia letter to AG Bondi",
+  "url": "https://oversightdemocrats.house.gov/imo/media/doc/2026-02-25garciatobondireepstein.pdf"
+ },
+ {
+  "date": "2026-06-25",
+  "label": "Phang v. Blanche: court orders DOJ to show cause on producing the FBI interview notes",
+  "kind": "ruling",
+  "src": "Memorandum opinion, Phang v. Blanche, D.D.C. 26-cv-1417 (court copy)",
+  "url": "https://www.courtlistener.com/docket/73246595/16/phang-v-blanche/"
+ },
+ {
+  "date": "2026-09-16",
+  "label": "Court rejects DOJ's 'duplicative' reason for withholding the handwritten FBI interview notes and orders them submitted for private review",
+  "kind": "ruling",
+  "src": "Memorandum opinion, Phang v. Blanche Doc 43 (CourtListener)",
+  "url": "https://www.courtlistener.com/docket/73246595/43/phang-v-blanche/"
+ },
+ {
+  "date": "2026-09-17",
+  "label": "DOJ appeals to the D.C. Circuit (No. 26-5334); an earlier appeal (26-5299) was filed 8/24",
+  "kind": "filing",
+  "src": "Notice of appeal, Phang v. Blanche Doc 44 (CourtListener)",
+  "url": "https://www.courtlistener.com/docket/73246595/44/phang-v-blanche/"
+ }
+]</script>
+<script id="wikidata" type="application/json">{"en": {"title": "Donald_Trump_sexual_misconduct_allegations", "series": [["201610", 79953], ["201611", 71328], ["201612", 11445], ["201701", 65287], ["201702", 21196], ["201703", 15523], ["201704", 36119], ["201705", 12371], ["201706", 15839], ["201707", 11294], ["201708", 12205], ["201709", 86396], ["201710", 134402], ["201711", 334144], ["201712", 84378], ["201801", 30651], ["201802", 31289], ["201803", 43743], ["201804", 26472], ["201805", 24147], ["201806", 17558], ["201807", 30384], ["201808", 22874], ["201809", 69655], ["201810", 38345], ["201811", 19100], ["201812", 20514], ["201901", 20820], ["201902", 24089], ["201903", 27376], ["201904", 29059], ["201905", 14283], ["201906", 67173], ["201907", 66649], ["201908", 36460], ["201909", 31981], ["201910", 40117], ["201911", 41949], ["201912", 60737], ["202001", 64928], ["202002", 64566], ["202003", 48250], ["202004", 140781], ["202005", 155199], ["202006", 351167], ["202007", 172076], ["202008", 245372], ["202009", 229421], ["202010", 208219], ["202011", 275121], ["202012", 53850], ["202101", 91118], ["202102", 43137], ["202103", 54127], ["202104", 21095], ["202105", 20454], ["202106", 54695], ["202107", 17151], ["202108", 34751], ["202109", 17258], ["202110", 24690], ["202111", 16938], ["202112", 18626], ["202201", 15843], ["202202", 13491], ["202203", 16948], ["202204", 14394], ["202205", 12470], ["202206", 15852], ["202207", 17278], ["202208", 19629], ["202209", 17161], ["202210", 18501], ["202211", 18856], ["202212", 13311], ["202301", 14642], ["202302", 11708], ["202303", 31780], ["202304", 44433], ["202305", 70139], ["202306", 18839], ["202307", 16686], ["202308", 24010], ["202309", 17148], ["202310", 12518], ["202311", 13354], ["202312", 12024], ["202401", 51458], ["202402", 28521], ["202403", 36576], ["202404", 27141], ["202405", 40114], ["202406", 42352], ["202407", 164851], ["202408", 75948], ["202409", 85323], ["202410", 97758], ["202411", 372448], ["202412", 48368], ["202501", 92914], ["202502", 68706], ["202503", 79008], ["202504", 64668], ["202505", 53213], ["202506", 73237], ["202507", 361968], ["202508", 196049], ["202509", 156259], ["202510", 105873], ["202511", 252525], ["202512", 169126], ["202601", 158384], ["202602", 283723], ["202603", 175104], ["202604", 101657], ["202605", 68559], ["202606", 63024], ["202607", 77241], ["202608", 54152], ["202609", 48219]]}, "ar": {"title": "ادعاءات_سوء_السلوك_الجنسي_ضد_دونالد_ترمب", "series": [["202508", 54], ["202509", 196], ["202510", 257], ["202511", 209], ["202512", 131], ["202601", 240], ["202602", 829], ["202603", 254], ["202604", 225], ["202605", 97], ["202606", 83], ["202607", 91], ["202608", 106], ["202609", 107]]}, "es": {"title": "Acusaciones_de_conducta_sexual_inapropiada_contra_Donald_Trump", "series": [["202602", 42], ["202603", 225], ["202604", 135], ["202605", 77], ["202606", 113], ["202607", 183], ["202608", 128], ["202609", 176]]}, "hi": {"title": "डोनाल्ड_ट्रम्प_पर_यौन_दुराचार_के_आरोप", "series": [["202602", 1339], ["202603", 2031], ["202604", 727], ["202605", 468], ["202606", 421], ["202607", 318], ["202608", 211], ["202609", 214]]}, "pt": {"title": "Acusações_de_abuso_sexual_contra_Donald_Trump", "series": [["202504", 1], ["202507", 674], ["202508", 724], ["202509", 539], ["202510", 306], ["202511", 660], ["202512", 324], ["202601", 1795], ["202602", 2650], ["202603", 1188], ["202604", 612], ["202605", 360], ["202606", 393], ["202607", 418], ["202608", 335], ["202609", 387]]}}</script>
+<script>
+(function(){
+const ITEMS=JSON.parse(document.getElementById('data').textContent);
+const EVENTS=JSON.parse(document.getElementById('evdata').textContent);
+const WIKI=JSON.parse(document.getElementById('wikidata').textContent);
+const CATS=[["court","Court & legal"],["news","News & reaction"],["opinion","Opinion & advocacy"],["factcheck","Fact-check & explainer"],["forum","Forum & social"],["removed","Removed by publisher"]];
+const TOPICS=[["carroll","E. Jean Carroll"],["epstein","Epstein & minors"],["suits2016","2016 lawsuits"],["ivana","Ivana Trump (1989)"],["other","Other"]];
+const REGIONS=["United States","Canada","Europe","Latin America","Russia & Ukraine","Middle East","Asia"];
+const OWNS=[["state-controlled","State-controlled"],["state-funded","State/government-funded"],["other","All other"]];
+const CATNAME=Object.fromEntries(CATS), TOPICNAME=Object.fromEntries(TOPICS);
+const on={cat:new Set(CATS.map(c=>c[0])),topic:new Set(TOPICS.map(t=>t[0])),region:new Set(REGIONS),own:new Set(OWNS.map(o=>o[0]))};
+const ownOf=i=>i.ownership||'other';
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const colorOf=c=>css('--c-'+c);
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const fmt=d=>{const [y,m,dd]=d.split('-');return new Date(Date.UTC(+y,+m-1,+dd)).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'})};
+const visible=i=>on.cat.has(i.cat)&&on.topic.has(i.topic)&&on.region.has(i.region||'United States')&&on.own.has(ownOf(i));
+
+const yrs=ITEMS.map(i=>+i.date.slice(0,4));
+document.getElementById('stats').innerHTML=`<span><b>${ITEMS.length}</b> items</span><span><b>${new Set(ITEMS.map(i=>i.outlet)).size}</b> outlets and communities</span><span><b>${new Set(ITEMS.map(i=>i.region||'United States')).size}</b> regions</span><span><b>${Math.min(...yrs)}–${Math.max(...yrs)}</b></span><span><b>${EVENTS.length}</b> events from primary documents</span>`;
+
+function chipRow(rowId,list,key,count,sw){
+  const row=document.getElementById(rowId);
+  list.forEach(([k,name])=>{
+    const n=count(k);
+    const b=document.createElement('button');
+    b.className='chip';b.type='button';b.setAttribute('aria-pressed','true');b.id=`f-${key}-${String(k).replace(/\W/g,'')}`;
+    b.innerHTML=(sw?sw(k):'')+`${esc(name)} <span class="n">${n}</span>`;
+    b.addEventListener('click',()=>{const s=on[key];if(s.has(k)){s.delete(k);b.setAttribute('aria-pressed','false')}else{s.add(k);b.setAttribute('aria-pressed','true')}render()});
+    row.appendChild(b);
+  });
+}
+chipRow('catRow',CATS,'cat',k=>ITEMS.filter(i=>i.cat===k).length,k=>`<span class="sw ${k==='removed'?'removed':k==='forum'?'forum':''}" style="${k==='removed'?'':'background:var(--c-'+k+')'}"></span>`);
+chipRow('topicRow',TOPICS,'topic',k=>ITEMS.filter(i=>i.topic===k).length);
+chipRow('regionRow',REGIONS.map(r=>[r,r]),'region',k=>ITEMS.filter(i=>(i.region||'United States')===k).length);
+chipRow('ownRow',OWNS,'own',k=>ITEMS.filter(i=>ownOf(i)===k).length);
+
+document.getElementById('events').innerHTML=EVENTS.map((e,i)=>`<li><span class="num">${i+1}</span><span><span class="d">${fmt(e.date)}</span>${esc(e.label)}<br><a class="src" href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.src)} ↗</a></span></li>`).join('');
+
+// first appearances table
+const STORY={ivana:'Ivana Trump deposition (1989 claim)',suits2016:'2016 lawsuits',carroll:'E. Jean Carroll',epstein:'Epstein & minors',other:'Other'};
+document.getElementById('firsts').innerHTML=ITEMS.filter(i=>i.platform==='4chan').map(i=>`<tr><td class="date">${i.date}</td><td>${esc(STORY[i.topic]||i.topic)}</td><td>${esc((i.cited||[]).join('; '))}</td><td>${esc(i.framing||'')}</td><td><a href="${esc(i.url)}" target="_blank" rel="noopener">Post ↗</a><div class="muted" style="font-size:12px">may contain offensive content</div></td></tr>`).join('');
+
+// outlet region bars
+(function(){
+  const rows=REGIONS.map(r=>{const its=ITEMS.filter(i=>(i.region||'United States')===r);const outs=new Set(its.map(i=>i.outlet));
+    const cnt=k=>new Set(its.filter(i=>ownOf(i)===k).map(i=>i.outlet)).size;return {r,tot:outs.size,sc:cnt('state-controlled'),sf:cnt('state-funded'),ot:cnt('other')}});
+  const mx=Math.max(...rows.map(x=>x.tot));
+  document.getElementById('bars').innerHTML=rows.map(x=>`<div class="bar"><span>${esc(x.r)}</span><span class="track" style="width:${Math.max(3,x.tot/mx*100)}%"><span class="seg" style="width:${x.tot?x.sc/x.tot*100:0}%;background:var(--c-opinion)"></span><span class="seg" style="width:${x.tot?x.sf/x.tot*100:0}%;background:var(--c-court)"></span><span class="seg" style="width:${x.tot?x.ot/x.tot*100:0}%;background:var(--axis)"></span></span><span class="v">${x.tot}</span></div>`).join('');
+})();
+
+// chart
+const START=Date.UTC(2015,0,1), END=Date.UTC(2027,0,1);
+const svg=document.getElementById('chart'), scroller=document.getElementById('scroller');
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+let dots=[];
+function draw(){
+  svg.innerHTML='';
+  const W=Math.max(scroller.clientWidth,960), padL=16,padR=16;
+  const months=(2027-2015)*12, mw=(W-padL-padR)/months;
+  const r=Math.max(3,Math.min(5,mw/2-0.4)), step=r*2+1.5;
+  const byMonth={};ITEMS.forEach(i=>{const k=i.date.slice(0,7);(byMonth[k]=byMonth[k]||[]).push(i)});
+  const maxStack=Math.max(...Object.values(byMonth).map(a=>a.length));
+  const top=14, axisY=top+maxStack*step+10, evY=axisY+26, bandTop=evY+22, bandH=52, H=bandTop+bandH+26;
+  svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const x=t=>padL+(t-START)/(END-START)*(W-padL-padR);
+  for(let y=2015;y<=2027;y++){const xx=x(Date.UTC(y,0,1));el('line',{x1:xx,x2:xx,y1:top-6,y2:axisY,class:'grid-line'},svg);if(y<2027){const t=el('text',{x:xx+4,y:axisY+14,class:'axis-label'},svg);t.textContent=y}}
+  el('line',{x1:padL,x2:W-padR,y1:axisY,y2:axisY,class:'axis-line'},svg);
+  EVENTS.forEach((e,i)=>{const [yy,mm,dd]=e.date.split('-').map(Number);const xx=x(Date.UTC(yy,mm-1,dd));
+    el('line',{x1:xx,x2:xx,y1:axisY,y2:evY-8,class:'ev-line'},svg);
+    const g=el('g',{},svg);el('rect',{x:xx-8,y:evY-8,width:16,height:14,rx:2,class:'ev-mark'},g);
+    const t=el('text',{x:xx,y:evY+2.5,'text-anchor':'middle',class:'ev-num'},g);t.textContent=i+1;
+    const ti=el('title',{},g);ti.textContent=`${i+1}. ${fmt(e.date)}: ${e.label}`;});
+  // Wikipedia band (English)
+  const en=(WIKI.en&&WIKI.en.series)||[];const mxv=Math.max(...en.map(s=>s[1]),1);
+  const bl=el('text',{x:padL,y:bandTop+bandH+15,class:'band-label'},svg);bl.textContent='English Wikipedia pageviews per month, "Donald Trump sexual misconduct allegations"';
+  el('line',{x1:padL,x2:W-padR,y1:bandTop+bandH,y2:bandTop+bandH,class:'axis-line'},svg);
+  const mi=s=>+s.slice(0,4)*12+ +s.slice(4,6);const pk=[];[...en].sort((a,b)=>b[1]-a[1]).forEach(s=>{if(pk.length<3&&pk.every(p=>Math.abs(mi(p)-mi(s[0]))>=8))pk.push(s[0])});
+  en.forEach(([ym,v])=>{const yy=+ym.slice(0,4),mo=+ym.slice(4,6);const xx=x(Date.UTC(yy,mo-1,1));const h=Math.max(1,v/mxv*bandH);
+    const b=el('rect',{x:xx,y:bandTop+bandH-h,width:Math.max(1.5,mw-1),height:h,class:'band-bar'+(pk.includes(ym)?' hi':'')},svg);
+    const ti=el('title',{},b);ti.textContent=`${yy}-${String(mo).padStart(2,'0')}: ${v.toLocaleString('en-US')} views`;
+    if(pk.includes(ym)){const t=el('text',{x:Math.min(xx,W-padR-70),y:bandTop+bandH-h-3,class:'band-label'},svg);t.textContent=`${Math.round(v/1000)}k ${yy}-${String(mo).padStart(2,'0')}`}});
+  dots=[];
+  Object.keys(byMonth).sort().forEach(k=>{const [yy,mm]=k.split('-').map(Number);const cx=x(Date.UTC(yy,mm-1,15));
+    byMonth[k].sort((a,b)=>a.date<b.date?-1:1).forEach((it,j)=>{
+      const cy=axisY-6-r-j*step; let c;
+      const attrs={class:'dot'+(it.cat==='removed'?' removed':''),tabindex:0,role:'button','aria-label':`${fmt(it.date)}, ${it.outlet}: ${it.title}`};
+      if(it.cat==='forum'){const d=r*1.25;c=el('polygon',{...attrs,points:`${cx},${cy-d} ${cx+d},${cy} ${cx},${cy+d} ${cx-d},${cy}`},svg);c.setAttribute('fill',colorOf('forum'))}
+      else{c=el('circle',{...attrs,cx,cy,r},svg);if(it.cat!=='removed')c.setAttribute('fill',colorOf(it.cat))}
+      c._it=it;dots.push(c);
+      c.addEventListener('mouseenter',()=>{if(!pinned)showTip(it,c)});
+      c.addEventListener('mouseleave',()=>{if(!pinned)hideTip()});
+      c.addEventListener('focus',()=>{if(!pinned)showTip(it,c)});
+      c.addEventListener('blur',()=>{if(!pinned)hideTip()});
+      c.addEventListener('click',ev=>{ev.stopPropagation();pin(it,c)});
+      c.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pin(it,c)}});
+    });});
+  applyFilter();
+}
+function applyFilter(){let n=0;dots.forEach(d=>{const v=visible(d._it);d.classList.toggle('dim',!v);if(v)n++});
+  document.getElementById('shown').textContent=`Showing ${n} of ${ITEMS.length} items`;}
+
+const tip=document.getElementById('tip');let pinned=null;
+function tipHTML(it){
+  const color=it.cat==='removed'?'var(--c-removed)':`var(--c-${it.cat})`;
+  let links='',extra='';
+  if(it.cat==='removed'){links=`<a href="${esc(it.archive)}" target="_blank" rel="noopener">Archive record (404) ↗</a><a href="${esc(it.evidence)}" target="_blank" rel="noopener">Report of the removal ↗</a>`;extra=`<div class="note">${esc(it.note)}</div>`}
+  else if(it.reddit_removed){extra=`<div class="note">Removed by the publisher: this post was deleted or removed on Reddit. Only its title survives in a public archive, so there is no link.</div>`}
+  else{links=`<a href="${esc(it.url)}" target="_blank" rel="noopener">Open source ↗</a>`+(it.archive?`<a href="${esc(it.archive)}" target="_blank" rel="noopener">Archived copy ↗</a>`:'')}
+  if(it.status==='unverified-blocked')extra+=`<div class="note">The publisher blocked our automated check, so this link was not verified live.</div>`;
+  if(it.platform==='4chan')extra+=`<div class="warn">4chan archive post. Threads may contain offensive or graphic language. ${esc(it.framing||'')}</div>`;
+  if(it.platform==='Reddit')extra+=`<div class="note">Reddit · ${it.score!=null?it.score.toLocaleString('en-US')+' upvotes':''}${it.comments?' · '+it.comments.toLocaleString('en-US')+' comments':''}. The title is the poster's wording.</div>`;
+  if(it.ownership)extra+=`<div class="note">${it.ownership==='state-controlled'?'State-controlled outlet':'State- or government-funded outlet'} (as widely reported).</div>`;
+  return `<button class="close" type="button" aria-label="Close">×</button>
+    <div class="meta"><span class="pill" style="color:${color}">${esc(CATNAME[it.cat])}</span><span>${fmt(it.date)}${it.approx?' (approx.)':''}</span><span>${esc(TOPICNAME[it.topic]||it.topic)}</span></div>
+    <div class="ttl">${esc(it.title)}</div><div class="meta"><span>${esc(it.outlet)}</span>${it.region&&it.region!=='United States'?`<span>${esc(it.region)}</span>`:''}</div>${extra}<div class="links">${links}</div>`;
+}
+function place(c){const b=c.getBoundingClientRect(),t=tip.getBoundingClientRect();
+  let left=b.left+b.width/2-t.width/2, top=b.top-t.height-10;
+  if(top<8)top=b.bottom+10; left=Math.max(8,Math.min(left,window.innerWidth-t.width-8));
+  tip.style.left=left+'px';tip.style.top=top+'px';}
+function showTip(it,c){tip.innerHTML=tipHTML(it);tip.hidden=false;place(c);tip.querySelector('.close').hidden=!pinned;
+  tip.querySelector('.close').onclick=()=>{pinned=null;hideTip()}}
+function hideTip(){tip.hidden=true}
+function pin(it,c){pinned=c;showTip(it,c);tip.querySelector('.close').hidden=false;}
+document.addEventListener('click',ev=>{if(pinned&&!tip.contains(ev.target)){pinned=null;hideTip()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&pinned){const c=pinned;pinned=null;hideTip();c.focus()}});
+scroller.addEventListener('scroll',()=>{if(!tip.hidden&&pinned)place(pinned)});
+window.addEventListener('scroll',()=>{if(!tip.hidden&&pinned)place(pinned)},{passive:true});
+
+function render(){applyFilter();
+  document.getElementById('tbody').innerHTML=ITEMS.filter(visible).map(it=>{
+    const sw=it.cat==='removed'?'<span class="sw removed"></span>':`<span class="sw ${it.cat==='forum'?'forum':''}" style="background:var(--c-${it.cat})"></span>`;
+    const link=it.cat==='removed'?`<a href="${esc(it.archive)}" target="_blank" rel="noopener">Removed (archive 404)</a>`:it.reddit_removed?'<span class="muted">Removed by the publisher</span>':`<a href="${esc(it.url)}" target="_blank" rel="noopener">Open ↗</a>${it.status==='unverified-blocked'?' <span class="muted">(not verified)</span>':''}`;
+    return `<tr><td class="date">${it.date}${it.approx?'*':''}</td><td><span class="cat">${sw}${esc(CATNAME[it.cat])}</span></td><td>${esc(it.outlet)}</td><td>${esc(it.title)}</td><td>${link}</td></tr>`}).join('');
+}
+draw();render();
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{pinned=null;hideTip();draw()},150)});
+const mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();
+</script>
+
+</body></html>

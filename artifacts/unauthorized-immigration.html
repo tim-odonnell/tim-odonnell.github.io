@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unauthorized Immigration and the Cost of Living in the U.S., 1900–2023</title>
+<style>
+:root{--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:20px;--cds-radius:8px;
+--cds-font-size-title:32px;--cds-font-size-heading:19px;--cds-font-size-body:16px;--cds-font-size-caption:13px;--cds-font-weight-medium:600;
+--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--color-bg:#f6f5f1;--color-fg:#1d1d1b;--color-fg-muted:#5f5e58;--color-panel:#ffffff;--color-border-line:#dedcd4;
+--cds-text-secondary:#5f5e58;--cds-surface-popover:#ffffff;--cds-border:#d4d2ca;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.14);
+--cds-chart-grid:#e9e7e0;--cds-chart-axis:#9a988f;--cds-chart-muted:#a8a69d;--cds-chart-reference:#8a887f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--color-bg:#1a1a18;--color-fg:#ecebe6;--color-fg-muted:#a6a49c;--color-panel:#242421;--color-border-line:#3a3935;
+--cds-text-secondary:#a6a49c;--cds-surface-popover:#2c2c29;--cds-border:#45443f;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.5);
+--cds-chart-grid:#33322e;--cds-chart-axis:#6f6e68;--cds-chart-muted:#78776f;--cds-chart-reference:#8a887f;color-scheme:dark}}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.im-page{padding:32px 16px 64px}.im-wrap{margin:0 auto}
+.im-back{font-size:13px;color:var(--color-fg-muted);max-width:960px;margin:0 auto 16px}.im-back a{color:inherit}
+</style>
+<style>
+.im-wrap { display: flex; flex-direction: column; gap: var(--cds-gap-lg); max-width: 960px; }
+.im-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.im-lede { font-size: var(--cds-font-size-body); color: var(--color-fg); margin: 0; line-height: 1.5; }
+.im-lede b { font-variant-numeric: tabular-nums; }
+.im-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.im-h { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.im-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-md); }
+.im-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.im-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.im-sw { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.im-sw-a { background: var(--im-c0); }
+.im-sw-b { background: var(--cds-chart-muted); }
+.im-sw-gap { width: 14px; height: 10px; background: var(--color-border-line); opacity: .6; }
+.im-chart { position: relative; min-height: 320px; }
+.im-chart svg { display: block; width: 100%; }
+.im-chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.im-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); line-height: 1.45; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.im-tip .muted { color: var(--cds-text-secondary); }
+.im-table-wrap { overflow-x: auto; }
+.im-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.im-table th, .im-table td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); }
+.im-table th:first-child, .im-table td:first-child, .im-table th:last-child, .im-table td:last-child { text-align: left; }
+.im-table th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
+.im-table td:last-child { color: var(--color-fg-muted); white-space: normal; min-width: 180px; }
+.im-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-lg); }
+.im-chart-sm { position: relative; min-height: 240px; }
+.im-chart-sm svg { display: block; width: 100%; }
+.im-chart-sm text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.im-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.im-callout { border-left: 3px solid var(--cds-chart-reference); padding: var(--cds-pad-sm) var(--cds-pad-md); margin-top: var(--cds-gap-lg); }
+.im-callout p { margin: 0 0 var(--cds-gap-xs); font-size: var(--cds-font-size-caption); line-height: 1.5; }
+.im-callout p:last-child { margin: 0; }
+.im-sw-c { background: var(--im-c1); }
+.im-sw-d { background: var(--im-c2); }
+.im-legend i { flex: none; }
+.im-cap { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; margin: var(--cds-gap-md) 0 0; }
+.im-story p { font-size: var(--cds-font-size-body); line-height: 1.55; margin: 0 0 var(--cds-gap-md); }
+.im-story h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-lg) 0 var(--cds-gap-xs); }
+.im-story sup a, .im-srcs a { color: inherit; }
+.im-story sup { font-size: 0.7em; color: var(--color-fg-muted); }
+.im-srcs { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; padding-left: 1.4em; margin: 0; }
+.im-srcs li { margin-bottom: 4px; }
+.im-notes summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.im-notes p, .im-notes li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+</style>
+</head><body><div class="im-page">
+<p class="im-back"><a href="./">← All artifacts</a></p>
+<div class="im-wrap">
+  <h1 class="im-title" id="title">Unauthorized immigration and the cost of living in the U.S., 1900–2023</h1>
+  <p class="im-lede" id="takeaway">An estimated <b class="dash-skeleton" data-draw="pct2023" data-source="shares" data-field="unauthorized_pct" data-where="year=2023">—</b>% of U.S. residents were unauthorized immigrants in 2023, the highest on record, up from <b class="dash-skeleton" data-draw="pct1990" data-source="shares" data-field="unauthorized_pct" data-where="year=1990">—</b>% in 1990. No credible estimates exist for any census before 1980, so the 1900–1970 decades can only be shown as total foreign-born share.</p>
+  <p class="im-lede" id="takeaway-cost">For the median household, prices rose <b class="dash-skeleton" data-draw="infl2023" data-source="shares" data-field="inflation_pct" data-where="year=2023">—</b>% in 2023, while inflation-adjusted median household income was $<b class="dash-skeleton" data-draw="inc2023" data-source="shares" data-field="real_median_hh_income" data-where="year=2023">—</b>, compared with $<b class="dash-skeleton" data-draw="inc1990" data-source="shares" data-field="real_median_hh_income" data-where="year=1990">—</b> in 1990 (both in 2025 dollars). Seeing the two trends side by side doesn't show that one caused the other.</p>
+
+  <section class="im-card" id="chart-card">
+    <h2 class="im-h">Unauthorized vs. total foreign-born share, by census decade</h2>
+    <p class="im-sub">Percent of total U.S. population. 2023 is the latest available estimate, shown after 2020.</p>
+    <div class="im-legend">
+      <span><i class="im-sw im-sw-a"></i>Unauthorized immigrants</span>
+      <span><i class="im-sw im-sw-b"></i>All foreign-born (legal + unauthorized)</span>
+      <span><i class="im-sw-gap"></i>No unauthorized estimate</span>
+    </div>
+    <div class="im-chart" id="chart" data-draw="chart" data-source="shares"></div>
+  </section>
+
+  <section class="im-card" id="cost-card">
+    <h2 class="im-h">Cost of living for the median household</h2>
+    <p class="im-sub">Same census years as above. Consumer prices are tracked from 1913; median household income from 1967 (shown here from 1990).</p>
+    <div class="im-grid">
+      <div id="inflation-block">
+        <h3 class="im-h3">Inflation that year (CPI-U, annual average)</h3>
+        <div class="im-chart-sm" id="inflation-chart" data-draw="inflation" data-source="shares"></div>
+      </div>
+      <div id="income-block">
+        <h3 class="im-h3">Real median household income (2025 dollars)</h3>
+        <div class="im-chart-sm" id="income-chart" data-draw="income" data-source="shares"></div>
+      </div>
+    </div>
+    <div class="im-callout" id="research">
+      <p><b>Does immigration drive up prices?</b> Studies of the 2021–2024 immigration surge, which included many unauthorized arrivals, mostly find a small net effect on inflation. New immigrants add workers (which tends to lower prices) and add consumers (which tends to raise them), and the two roughly cancel out.</p>
+      <p>An IMF study of U.S. cities found that more immigration slightly lowers overall inflation, mainly by lowering goods prices. It also found that immigration raises housing and utility costs, which are a large share of what people mean when they say life is too expensive.</p>
+      <p>Look at 1980: inflation was 13.5% while unauthorized immigrants were under 1% of the population. In 2010 inflation was 1.6% with a share near 3.6%. The two series don't move together.</p>
+    </div>
+  </section>
+
+  <section class="im-card" id="table-card">
+    <h2 class="im-h">The numbers</h2>
+    <div class="im-table-wrap">
+      <table class="im-table" data-source="shares" data-row-key="year">
+        <thead><tr>
+          <th data-field="year">Year</th>
+          <th data-field="census_pop_m">Population (M)</th>
+          <th data-field="foreign_born_pct">Foreign-born %</th>
+          <th data-field="unauthorized_m">Unauthorized (M)</th>
+          <th data-field="unauthorized_pct">Unauthorized %</th>
+          <th data-field="inflation_pct">Inflation %</th>
+          <th data-field="real_median_hh_income">Real median household income</th>
+          <th data-field="saving_rate_pct">Saving rate %</th>
+          <th data-field="unauthorized_source">Unauthorized estimate source</th>
+        </tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="im-card" id="overlay-card">
+    <h2 class="im-h">Overlay: immigration and cost of living, 1980–2023</h2>
+    <p class="im-sub">Census years from 1980, plus 2023. All three lines are percentages on one scale starting at zero.</p>
+    <div class="im-legend">
+      <span><i class="im-sw im-sw-a"></i>Unauthorized share of population</span>
+      <span><i class="im-sw im-sw-c"></i>Inflation that year</span>
+      <span><i class="im-sw im-sw-d"></i>Personal saving rate: share of after-tax income left after spending</span>
+    </div>
+    <div class="im-chart" id="overlay-chart" data-draw="overlay" data-source="shares"></div>
+    <p class="im-cap">How to read it: if more unauthorized immigration pushed up prices, the unauthorized-share and inflation lines would rise and fall together. They don't. Inflation was highest in 1980, when the unauthorized share was lowest, and lowest around 2010–2020, when the share was near its peak. The saving rate (how much of their after-tax income Americans had left after spending) fell from 11.1% in 1980 to 4.3% in 2000 while the unauthorized share rose. It then recovered to 5.9% in 2010 while the share kept rising, so that line doesn't track the share either. The 2020 spike to 15.3% came from pandemic stimulus checks and closed businesses, not a sudden improvement in affordability. With only five or six data points, though, this chart can't prove or rule out a relationship either way. Careful studies that control for other factors find little net effect on overall inflation, but some upward pressure on local housing costs.</p>
+  </section>
+
+  <section class="im-card im-story" id="covid-2020">
+    <h2 class="im-h">What caused the 2020 saving spike?</h2>
+    <p>The saving rate is after-tax income minus spending, as a share of after-tax income. In 2020 both sides moved hard at once: income went up while spending collapsed.</p>
+    <h3>Income went up</h3>
+    <p>The CARES Act, signed in March 2020, sent most adults earning up to $75,000 a one-time $1,200 payment<sup><a href="#src-1">[1]</a></sup>. It also added $600 a week on top of regular state unemployment benefits for four months<sup><a href="#src-2">[2]</a></sup>. By comparison, the Great Recession stimulus had added $25 a week<sup><a href="#src-2">[2]</a></sup>. A second round of $600 payments per person went out starting December 29, 2020<sup><a href="#src-3">[3]</a></sup>. Even with millions of jobs lost, personal income rose $1.97 trillion (10.5%) in April 2020 alone<sup><a href="#src-4">[4]</a></sup>, driven by these government payments<sup><a href="#src-5">[5]</a></sup>.</p>
+    <h3>Spending collapsed</h3>
+    <p>Stay-at-home orders closed nonessential businesses<sup><a href="#src-6">[6]</a></sup>. Real consumer spending fell 13.2% in April after a 6.7% drop in March, by far the largest decline on record<sup><a href="#src-5">[5]</a></sup>.</p>
+    <h3>The result</h3>
+    <p>With money coming in and little going out, the Bureau of Economic Analysis reported a personal saving rate of 33.0% for April 2020<sup><a href="#src-4">[4]</a></sup>, almost double any prior high<sup><a href="#src-5">[5]</a></sup>. Later data revisions moved the monthly figures slightly. The rate spiked again with each round of stimulus checks: April 2020, January 2021 and March 2021<sup><a href="#src-7">[7]</a></sup>. For 2020 as a whole it averaged 15.3%<sup><a href="#src-8">[8]</a></sup>.</p>
+    <h3>Where the money went, and the link to inflation</h3>
+    <p>San Francisco Fed economists estimate households built up about $2.1 trillion in "excess" savings (above the pre-pandemic trend) by August 2021, then spent it down over the next 2½ years<sup><a href="#src-9">[9]</a></sup>. The saving rate fell to 3.5% in 2022<sup><a href="#src-8">[8]</a></sup>, the same year inflation hit 8.0%<sup><a href="#src-10">[10]</a></sup>.</p>
+    <p>Economists disagree on how much that spending drove inflation. One San Francisco Fed study estimates U.S. pandemic fiscal support may have added about 3 percentage points to inflation by the end of 2021, which helps explain why U.S. inflation outran other rich countries<sup><a href="#src-11">[11]</a></sup>. The same study notes that broken supply chains and shifts in what people bought pushed inflation up worldwide<sup><a href="#src-11">[11]</a></sup>. Supply problems and energy prices were part of the story too.</p>
+  </section>
+
+  <section class="im-card im-story" id="speculation">
+    <h2 class="im-h">Speculation: what might connect immigration, pandemic aid and the affordability mood</h2>
+    <p class="im-sub">This section is a hypothesis, not a finding. It uses the data above to suggest explanations that nobody has tested directly.</p>
+    <h3>How unauthorized immigration might touch affordability</h3>
+    <p>Across the whole economy, the evidence points to a small effect. Studies of the 2021–2024 surge find that new workers and new consumers roughly cancel out on overall prices<sup><a href="#src-17">[17]</a></sup>, and one study finds immigration slightly lowers goods inflation<sup><a href="#src-18">[18]</a></sup>. Housing is where the pressure seems real. The same IMF study finds immigration raises local housing and utility inflation<sup><a href="#src-18">[18]</a></sup>. Earlier research across U.S. cities found that an immigration inflow equal to 1% of a city's population came with roughly 1% higher rents and home values<sup><a href="#src-20">[20]</a></sup>. Pew estimates the unauthorized population jumped from 11.8 million to 14 million in a single year, 2022 to 2023<sup><a href="#src-12">[12]</a></sup>. That's an addition of about 0.7% of the U.S. population. Stretching a city-level estimate to the whole country is crude, but it hints at rent pressure of under 1% nationally. The pressure would be much larger in the specific cities and the cheapest rental units where new arrivals actually settle. Our speculation: the people most likely to feel it are renters competing for the same low-cost apartments. Not every squeeze traces back to immigration, though. The 2021–22 spike in used-car prices, for example, came mainly from a chip shortage that cut new-car production<sup><a href="#src-22">[22]</a></sup>.</p>
+    <h3>The pandemic-aid "cliff" and who feels it most</h3>
+    <p>The government help of 2020–21 was largest, relative to income, for lower- and middle-income families, and its end shows up clearly in the data. The expanded child tax credit helped push child poverty to a record low of 5.2% in 2021. After the credit and the stimulus checks expired, it more than doubled to 12.4% in 2022, as the cost of living rose 7.8%<sup><a href="#src-21">[21]</a></sup>. The households that got the biggest lift may now feel the steepest drop. They are measuring today's budget against an unusually generous 2021, not against 2019. Add competition for the cheapest housing in high-immigration areas, and it's plausible that some of the loudest frustration comes from the people who gained the most from pandemic aid. This chart can't test that. Doing so would take survey data linking who received aid, who reports financial stress, and how they vote.</p>
+    <h3>Why the honest conversation is hard</h3>
+    <p>Partisanship clearly shapes how people judge the economy. After the 2024 election, University of Michigan sentiment among Republicans jumped from 53.6 to 81.6 while Democrats' fell from 91.4 to 70.9, though conditions had barely changed<sup><a href="#src-23">[23]</a></sup>. A smaller swing in the same direction showed up right after the 2026 midterms, with Democrats more upbeat and Republicans more gloomy<sup><a href="#src-24">[24]</a></sup>. Each side has an inconvenient fact here. Some who favor strict immigration limits benefited from pandemic aid, which was signed by presidents of both parties (the CARES Act under Trump<sup><a href="#src-25">[25]</a></sup>, the 2021 American Rescue Plan under Biden), and lost ground when it ended. Some who favor more open immigration may be reluctant to admit that rapid arrivals add to housing pressure in the places they settle. Our speculation: much of today's affordability anger blends the end of temporary aid, a housing shortage that immigration worsens in some places, and the post-2021 price surge. Partisan loyalty makes it hard for either side to name all three at once.</p>
+  </section>
+
+  <details class="im-notes" id="notes">
+    <summary>Why there's no data before 1980, and other caveats</summary>
+    <ul>
+      <li>Nobody measured the unauthorized population before the late 1970s. Before the 1924 quota law there were few numerical limits on immigration, so "illegal" status barely applied to most arrivals. Demographers' first sound estimates came from applying the residual method to the 1980 census.</li>
+      <li>The 1980 figure (about 2.1 million) counts only unauthorized residents actually enumerated in that census, so it is a lower bound. A 1980 Census Bureau report put the 1978 total at 3 to 6 million.</li>
+      <li>Pew produced no 2020 estimate because pandemic disruptions left no suitable survey data; 2023 is shown instead as the latest point.</li>
+      <li>All unauthorized figures are statistical estimates (legal foreign-born subtracted from total foreign-born), not counts, and carry margins of error. Pew's 1990–2010 values here are from its 2011 series; its 2025 revision changed them slightly.</li>
+      <li>Inflation is the Bureau of Labor Statistics CPI-U annual-average change for that single year (no CPI exists before 1913). One year's rate is noisy: 1920 and 1980 were both inflation spikes.</li>
+      <li>Real median household income is the Census Bureau series, adjusted to 2025 dollars using C-CPI-U from 2000 on and R-CPI-U-RS before 2000, as published on FRED. It measures money income before taxes and doesn't include benefits like SNAP.</li>
+      <li>The personal saving rate is the Bureau of Economic Analysis measure of personal saving as a share of disposable (after-tax) personal income, annual, via FRED. It is a national aggregate, not the median household: high earners save far more, so it overstates what a typical family has left over. The Consumer Expenditure Survey reports middle-income households' after-tax income and spending from 1984 on, but its spending total includes pension and Social Security contributions and its income is underreported, so subtracting the two shows the middle group spending more than it earns (for 1984, $19,469 spent vs. $17,068 after-tax income). That's why it isn't used here.</li>
+      <li>Population totals are decennial census counts; 2023 uses the Census Bureau's July 2023 estimate. Foreign-born shares are Census Bureau figures (2020 column uses the 2019 ACS, since the 2020 ACS was experimental).</li>
+    </ul>
+  </details>
+
+  <section class="im-card" id="sources">
+    <h2 class="im-h">Sources</h2>
+    <p class="im-sub">Numbered sources are cited in the text above; the rest back the charts and notes.</p>
+    <ol class="im-srcs">
+      <li id="src-1">U.S. Senate Republican Policy Committee, Aid to Families and Workers in Coronavirus Response (Apr. 2020). <a href="https://www.rpc.senate.gov/policy-papers/aid-to-families-and-workers-in-coronavirus-response" target="_blank" rel="noopener">www.rpc.senate.gov</a></li>
+      <li id="src-2">NPR, What's In It For You? $1,200 Checks, 13 Weeks Of Unemployment Payments And More (Mar. 2020). <a href="https://www.npr.org/2020/03/25/821514231/whats-in-it-for-you-1-200-checks-13-weeks-of-unemployment-payments-and-more" target="_blank" rel="noopener">www.npr.org</a></li>
+      <li id="src-3">IRS, Treasury and IRS begin delivering second round of Economic Impact Payments (Dec. 29, 2020). <a href="https://www.irs.gov/newsroom/treasury-and-irs-begin-delivering-second-round-of-economic-impact-payments-to-millions-of-americans" target="_blank" rel="noopener">www.irs.gov</a></li>
+      <li id="src-4">Bureau of Economic Analysis, Personal Income and Outlays: April 2020. <a href="https://www.bea.gov/news/2020/personal-income-and-outlays-april-2020" target="_blank" rel="noopener">www.bea.gov</a></li>
+      <li id="src-5">Federal Reserve Bank of Richmond, The Economic Impact of COVID-19 (June 2020). <a href="https://richmondfed.org/publications/research/coronavirus/economic_impact_covid-19_06-18-20" target="_blank" rel="noopener">richmondfed.org</a></li>
+      <li id="src-6">U.S. Senate Republican Policy Committee, COVID-19 Response Update: Economy (July 2020). <a href="https://www.rpc.senate.gov/policy-papers/covid-19-response-update-economy" target="_blank" rel="noopener">www.rpc.senate.gov</a></li>
+      <li id="src-7">FRED Blog, Personal savings during the pandemic (Aug. 2021). <a href="https://fredblog.stlouisfed.org/2021/08/personal-savings-during-the-pandemic/" target="_blank" rel="noopener">fredblog.stlouisfed.org</a></li>
+      <li id="src-8">FRED, Personal saving as a percentage of disposable personal income (BEA, annual). <a href="https://fred.stlouisfed.org/series/A072RC1A156NBEA" target="_blank" rel="noopener">fred.stlouisfed.org</a></li>
+      <li id="src-9">Federal Reserve Bank of San Francisco, Pandemic Savings Are Gone: What's Next for U.S. Consumers? (May 2024). <a href="https://www.frbsf.org/research-and-insights/blog/sf-fed-blog/2024/05/03/pandemic-savings-are-gone-whats-next-for-us-consumers/" target="_blank" rel="noopener">www.frbsf.org</a></li>
+      <li id="src-10">Federal Reserve Bank of Minneapolis, Consumer Price Index, 1913– (BLS CPI-U annual averages). <a href="https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-" target="_blank" rel="noopener">www.minneapolisfed.org</a></li>
+      <li id="src-11">Federal Reserve Bank of San Francisco, Why Is U.S. Inflation Higher than in Other Countries? (Mar. 2022). <a href="https://www.frbsf.org/research-and-insights/publications/economic-letter/why-is-us-inflation-higher-than-in-other-countries" target="_blank" rel="noopener">www.frbsf.org</a></li>
+      <li id="src-12">Pew Research Center, U.S. Unauthorized Immigrant Population Reached a Record 14 Million in 2023 (Aug. 2025). <a href="https://www.pewresearch.org/race-and-ethnicity/2025/08/21/u-s-unauthorized-immigrant-population-reached-a-record-14-million-in-2023/" target="_blank" rel="noopener">www.pewresearch.org</a></li>
+      <li id="src-13">Pew Research Center, Unauthorized Immigrant Population: National and State Trends, 2010 (source of 1990, 2000, 2010 figures). <a href="https://www.pewresearch.org/race-and-ethnicity/2011/02/01/ii-current-estimates-and-trends/" target="_blank" rel="noopener">www.pewresearch.org</a></li>
+      <li id="src-14">Warren & Passel, A Count of the Uncountable: Estimates of Undocumented Aliens Counted in the 1980 United States Census, Demography (1987). <a href="https://econpapers.repec.org/RePEc:spr:demogr:v:24:y:1987:i:3:p:375-393" target="_blank" rel="noopener">econpapers.repec.org</a></li>
+      <li id="src-15">U.S. Census Bureau, Foreign-Born Population in the United States, 250-year history (2026). <a href="https://www.census.gov/library/stories/2026/07/foreign-born-population-250-year-history.html" target="_blank" rel="noopener">www.census.gov</a></li>
+      <li id="src-16">FRED, Real Median Household Income in the United States (Census Bureau). <a href="https://fred.stlouisfed.org/series/MEHOINUSA672N" target="_blank" rel="noopener">fred.stlouisfed.org</a></li>
+      <li id="src-17">Federal Reserve Bank of Dallas, The Postpandemic U.S. Immigration Surge: New Facts and Inflationary Implications (rev. Sept. 2025). <a href="https://www.dallasfed.org/research/papers/2024/wp2407" target="_blank" rel="noopener">www.dallasfed.org</a></li>
+      <li id="src-18">IMF, Immigration and Local Inflation, Working Paper 25/5 (Jan. 2025). <a href="https://www.imf.org/en/publications/wp/issues/2025/01/10/immigration-and-local-inflation-560285" target="_blank" rel="noopener">www.imf.org</a></li>
+      <li id="src-19">Bureau of Labor Statistics, Consumer Expenditure Survey 1984, quintiles of income. <a href="https://www.bls.gov/cex/1984/standard/quintile.pdf" target="_blank" rel="noopener">www.bls.gov</a></li>
+      <li id="src-20">Saiz, Immigration and Housing Rents in American Cities, Journal of Urban Economics (2007). <a href="https://realestate.wharton.upenn.edu/working-papers/immigration-and-housing-rents-in-american-citiesnot-found/" target="_blank" rel="noopener">realestate.wharton.upenn.edu</a></li>
+      <li id="src-21">CNBC, Child poverty more than doubled after stimulus checks and tax credits ended (Census Bureau data, Sept. 2023). <a href="https://www.cnbc.com/2023/09/12/child-poverty-surged-after-stimulus-checks-tax-credits-ended.html" target="_blank" rel="noopener">www.cnbc.com</a></li>
+      <li id="src-22">Michigan Public, Used car prices skyrocket in 2021 due to new car shortage (Dec. 2021). <a href="https://www.michiganpublic.org/transportation-infrastructure/2021-12-30/used-car-prices-skyrocket-in-2021-due-to-new-car-shortage" target="_blank" rel="noopener">www.michiganpublic.org</a></li>
+      <li id="src-23">Axios, Democrats are gloomy about the economy, and Republicans are optimistic (University of Michigan data, Dec. 2024). <a href="https://www.axios.com/2024/12/06/trump-economy-democrats-republicans-inflation" target="_blank" rel="noopener">www.axios.com</a></li>
+      <li id="src-24">Axios, Midterms trigger huge economic mood swing (Nov. 2026). <a href="https://www.axios.com/2026/11/12/consumer-sentiment-midterms-elections" target="_blank" rel="noopener">www.axios.com</a></li>
+      <li id="src-25">Ballotpedia, Coronavirus Aid, Relief, and Economic Security (CARES) Act (2020). <a href="https://ballotpedia.org/Coronavirus_Aid,_Relief,_and_Economic_Security_(CARES)_Act_(2020)" target="_blank" rel="noopener">ballotpedia.org</a></li>
+    </ol>
+  </section>
+</div>
+</div>
+<script src="d3.v7.min.js"></script>
+<script>
+(function(){
+var DATA={"census": [{"year": "1900", "census_pop_m": "76.2", "foreign_born_pct": "13.6", "unauthorized_m": null, "unauthorized_source": "No estimate exists", "inflation_pct": null, "real_median_hh_income": null, "saving_rate_pct": null}, {"year": "1910", "census_pop_m": "92.2", "foreign_born_pct": "14.7", "unauthorized_m": null, "unauthorized_source": "No estimate exists", "inflation_pct": null, "real_median_hh_income": null, "saving_rate_pct": null}, {"year": "1920", "census_pop_m": "106.0", "foreign_born_pct": "13.2", "unauthorized_m": null, "unauthorized_source": "No estimate exists", "inflation_pct": "15.6", "real_median_hh_income": null, "saving_rate_pct": null}, {"year": "1930", "census_pop_m": "123.2", "foreign_born_pct": "11.6", "unauthorized_m": null, "unauthorized_source": "No estimate exists", "inflation_pct": "-2.7", "real_median_hh_income": null, "saving_rate_pct": null}, {"year": "1940", "census_pop_m": "132.2", "foreign_born_pct": "8.8", "unauthorized_m": null, "unauthorized_source": "No estimate exists", "inflation_pct": "0.7", "real_median_hh_income": null, "saving_rate_pct": null}, {"year": "1950", "census_pop_m": "151.3", "foreign_born_pct": "6.9", "unauthorized_m": null, "unauthorized_source": "No estimate exists", "inflation_pct": "1.1", "real_median_hh_income": null, "saving_rate_pct": null}, {"year": "1960", "census_pop_m": "179.3", "foreign_born_pct": "5.4", "unauthorized_m": null, "unauthorized_source": "No estimate exists", "inflation_pct": "1.5", "real_median_hh_income": null, "saving_rate_pct": null}, {"year": "1970", "census_pop_m": "203.2", "foreign_born_pct": "4.7", "unauthorized_m": null, "unauthorized_source": "No estimate exists", "inflation_pct": "5.8", "real_median_hh_income": null, "saving_rate_pct": null}, {"year": "1980", "census_pop_m": "226.5", "foreign_born_pct": "6.2", "unauthorized_m": "2.1", "unauthorized_source": "Warren & Passel 1987 (counted in census; lower bound)", "inflation_pct": "13.5", "real_median_hh_income": null, "saving_rate_pct": "11.1"}, {"year": "1990", "census_pop_m": "248.7", "foreign_born_pct": "7.9", "unauthorized_m": "3.5", "unauthorized_source": "Pew Research Center", "inflation_pct": "5.4", "real_median_hh_income": "67050", "saving_rate_pct": "8.4"}, {"year": "2000", "census_pop_m": "281.4", "foreign_born_pct": "11.1", "unauthorized_m": "8.4", "unauthorized_source": "Pew Research Center", "inflation_pct": "3.4", "real_median_hh_income": "73560", "saving_rate_pct": "4.3"}, {"year": "2010", "census_pop_m": "308.7", "foreign_born_pct": "12.9", "unauthorized_m": "11.2", "unauthorized_source": "Pew Research Center", "inflation_pct": "1.6", "real_median_hh_income": "70110", "saving_rate_pct": "5.9"}, {"year": "2020", "census_pop_m": "331.4", "foreign_born_pct": "13.7", "unauthorized_m": null, "unauthorized_source": "Pew produced no 2020 estimate (pandemic survey gaps)", "inflation_pct": "1.2", "real_median_hh_income": "83590", "saving_rate_pct": "15.3"}, {"year": "2023", "census_pop_m": "334.9", "foreign_born_pct": "14.3", "unauthorized_m": "14.0", "unauthorized_source": "Pew Research Center (latest; record high)", "inflation_pct": "4.1", "real_median_hh_income": "84730", "saving_rate_pct": "6.1"}]}, calcs={}, draws=[];
+var dark=matchMedia('(prefers-color-scheme: dark)');
+var dash={get colors(){return dark.matches?['#6ea8dc','#e3925a','#5cc0a0']:['#2f6aa8','#c0612a','#1f8a6c'];},
+ calc:function(id,o){calcs[id]=o;},
+ data:function(id){var c=calcs[id];if(c){var v=c.fn.apply(null,c.inputs.map(function(i){return DATA[i];}));return {status:'ok',data:v};}
+   return DATA[id]?{status:'ok',data:DATA[id]}:{status:'missing',data:[]};},
+ draw:function(name,fn){draws.push([name,fn]);}};
+window.dash=dash;
+function run(){draws.forEach(function(p){document.querySelectorAll('[data-draw="'+p[0]+'"]').forEach(function(el){p[1](el);});});}
+window.__dashRun=run;
+var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,150);});
+dark.addEventListener('change',run);
+})();
+</script>
+<script>
+dash.calc('shares', {
+  inputs: ['census'],
+  title: 'Unauthorized share of population',
+  description: 'Unauthorized immigrants (millions) divided by U.S. population (millions), as a percent, rounded to one decimal. Inflation and real median household income pass through unchanged.',
+  fn: (census) => census.map((r) => {
+    const pop = +r.census_pop_m;
+    const ua = (r.unauthorized_m === null || r.unauthorized_m === '' || r.unauthorized_m === undefined) ? null : +r.unauthorized_m;
+    return {
+      year: String(r.year),
+      census_pop_m: pop,
+      foreign_born_pct: +r.foreign_born_pct,
+      unauthorized_m: ua,
+      unauthorized_pct: ua === null ? null : Math.round(ua / pop * 1000) / 10,
+      unauthorized_source: r.unauthorized_source,
+      inflation_pct: (r.inflation_pct === null || r.inflation_pct === '' || r.inflation_pct === undefined) ? null : +r.inflation_pct,
+      real_median_hh_income: (r.real_median_hh_income === null || r.real_median_hh_income === '' || r.real_median_hh_income === undefined) ? null : +r.real_median_hh_income,
+      saving_rate_pct: (r.saving_rate_pct === null || r.saving_rate_pct === '' || r.saving_rate_pct === undefined) ? null : +r.saving_rate_pct
+    };
+  })
+});
+
+function imPct(year) {
+  return (el) => {
+    const d = dash.data('shares');
+    if (d.status === 'loading') { el.textContent = '—'; return; }
+    el.classList.remove('dash-skeleton');
+    const row = d.status === 'ok' ? d.data.find((r) => r.year === year) : null;
+    el.textContent = row && row.unauthorized_pct !== null ? row.unauthorized_pct.toFixed(1) : '—';
+  };
+}
+dash.draw('pct2023', imPct('2023'));
+dash.draw('pct1990', imPct('1990'));
+
+function imVal(year, field, f) {
+  return (el) => {
+    const d = dash.data('shares');
+    if (d.status === 'loading') { el.textContent = '—'; return; }
+    el.classList.remove('dash-skeleton');
+    const row = d.status === 'ok' ? d.data.find((r) => r.year === year) : null;
+    el.textContent = row && row[field] !== null ? f(row[field]) : '—';
+  };
+}
+dash.draw('infl2023', imVal('2023', 'inflation_pct', (v) => v.toFixed(1)));
+dash.draw('inc2023', imVal('2023', 'real_median_hh_income', d3.format(',')));
+dash.draw('inc1990', imVal('1990', 'real_median_hh_income', d3.format(',')));
+
+function imTip(el) {
+  const tip = document.createElement('div'); tip.className = 'im-tip'; tip.hidden = true; el.appendChild(tip);
+  return (lines, px, W) => {
+    tip.replaceChildren();
+    lines.forEach((t, i) => { const s = document.createElement('div'); if (i > 0) s.className = 'muted'; s.textContent = t; tip.appendChild(s); });
+    tip.hidden = false;
+    tip.style.left = Math.max(0, Math.min(px + 10, W - tip.offsetWidth - 4)) + 'px';
+    tip.style.top = '4px';
+  };
+}
+
+dash.draw('inflation', (el) => {
+  const d = dash.data('shares');
+  el.replaceChildren();
+  if (d.status === 'error') { const p = document.createElement('p'); p.textContent = 'This chart could not load its data.'; el.appendChild(p); return; }
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const rows = d.data.filter((r) => r.inflation_pct !== null);
+  const W = Math.max(260, el.clientWidth), H = 240, m = {t: 18, r: 8, b: 26, l: 36};
+  const x = d3.scaleBand().domain(rows.map((r) => r.year)).range([m.l, W - m.r]).padding(0.25);
+  const y = d3.scaleLinear().domain([Math.min(-4, d3.min(rows, (r) => r.inflation_pct)), Math.max(16, d3.max(rows, (r) => r.inflation_pct))]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Bar chart of annual inflation in each census year from 1920 to 2023.');
+  svg.append('g').selectAll('line').data(y.ticks(4)).join('line')
+    .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-axis)');
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => v + '%').tickSize(0)).call((g) => g.select('.domain').remove());
+  const narrow = W < 420;
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSize(0).tickFormat((v) => narrow ? "'" + v.slice(2) : v)).call((g) => g.select('.domain').remove());
+  const show = imTip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => x(r.year)).attr('width', x.bandwidth())
+    .attr('y', (r) => y(Math.max(0, r.inflation_pct))).attr('height', (r) => Math.abs(y(r.inflation_pct) - y(0)))
+    .style('fill', (r) => r.inflation_pct < 0 ? 'var(--cds-chart-muted)' : dash.colors[1] || dash.colors[0])
+    .on('pointermove', (ev, r) => show([r.year + ': ' + r.inflation_pct.toFixed(1) + '% inflation', r.unauthorized_pct === null ? 'Unauthorized share: no estimate' : 'Unauthorized share: ' + r.unauthorized_pct.toFixed(1) + '%'], x(r.year), W))
+    .on('pointerleave', () => { el.querySelectorAll('.im-tip').forEach((t) => { t.hidden = true; }); });
+  svg.append('g').selectAll('text').data(rows).join('text')
+    .attr('x', (r) => x(r.year) + x.bandwidth() / 2).attr('y', (r) => r.inflation_pct >= 0 ? y(r.inflation_pct) - 4 : y(r.inflation_pct) + 12)
+    .attr('text-anchor', 'middle').style('fill', 'var(--color-fg)').text((r) => (narrow ? r.inflation_pct.toFixed(0) : r.inflation_pct.toFixed(1)));
+});
+
+dash.draw('income', (el) => {
+  const d = dash.data('shares');
+  el.replaceChildren();
+  if (d.status === 'error') { const p = document.createElement('p'); p.textContent = 'This chart could not load its data.'; el.appendChild(p); return; }
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const rows = d.data.filter((r) => r.real_median_hh_income !== null).map((r) => ({...r, y: +r.year}));
+  const W = Math.max(260, el.clientWidth), H = 240, m = {t: 22, r: 24, b: 26, l: 48};
+  const x = d3.scaleLinear().domain([1990, 2023]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, 100000]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Line chart of real median household income in 2025 dollars, 1990 to 2023.');
+  svg.append('g').selectAll('line').data(y.ticks(4)).join('line')
+    .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => '$' + (v / 1000) + 'K').tickSize(0)).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(rows.map((r) => r.y)).tickFormat((v) => W < 420 ? "'" + String(v).slice(2) : String(v)).tickSize(0)).call((g) => g.select('.domain').remove());
+  svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.y)).y((r) => y(r.real_median_hh_income)))
+    .style('fill', 'none').style('stroke', dash.colors[2] || dash.colors[0]).style('stroke-width', 2.5);
+  const show = imTip(el);
+  svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.y)).attr('cy', (r) => y(r.real_median_hh_income)).attr('r', 5)
+    .style('fill', dash.colors[2] || dash.colors[0])
+    .on('pointermove', (ev, r) => show([r.year + ': $' + d3.format(',')(r.real_median_hh_income), r.unauthorized_pct === null ? 'Unauthorized share: no estimate' : 'Unauthorized share: ' + r.unauthorized_pct.toFixed(1) + '%'], x(r.y), W))
+    .on('pointerleave', () => { el.querySelectorAll('.im-tip').forEach((t) => { t.hidden = true; }); });
+  svg.append('g').selectAll('text').data(rows).join('text')
+    .attr('x', (r) => x(r.y)).attr('y', (r) => y(r.real_median_hh_income) - 10).attr('text-anchor', 'middle')
+    .style('fill', 'var(--color-fg)').text((r) => '$' + d3.format('.0f')(r.real_median_hh_income / 1000) + 'K');
+});
+
+dash.draw('overlay', (el) => {
+  const d = dash.data('shares');
+  el.replaceChildren();
+  document.querySelectorAll('.im-wrap').forEach((w) => {
+    w.style.setProperty('--im-c1', dash.colors[1] || dash.colors[0]);
+    w.style.setProperty('--im-c2', dash.colors[2] || dash.colors[0]);
+  });
+  if (d.status === 'error') { const p = document.createElement('p'); p.textContent = 'This chart could not load its data.'; el.appendChild(p); return; }
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const rows = d.data.filter((r) => +r.year >= 1980).map((r) => ({...r, y: +r.year}));
+  const W = Math.max(280, el.clientWidth), H = 320, m = {t: 20, r: 20, b: 30, l: 40};
+  const narrow = W < 460;
+  const x = d3.scaleLinear().domain([1977, 2026]).range([m.l, W - m.r]);
+  const yP = d3.scaleLinear().domain([0, 16]).range([H - m.b, m.t]);
+  const c0 = dash.colors[0], c1 = dash.colors[1] || c0, c2 = dash.colors[2] || c0;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Overlay chart, 1980 to 2023: unauthorized immigrant share of population rises from 0.9% to 4.2%; inflation falls from 13.5% in 1980 to 1.2–1.6% around 2010–2020, then 4.1% in 2023; the personal saving rate falls from 11.1% in 1980 to 4.3% in 2000, spikes to 15.3% in 2020 and is 6.1% in 2023.');
+  svg.append('g').selectAll('line').data(yP.ticks(4)).join('line')
+    .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => yP(v)).attr('y2', (v) => yP(v)).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').attr('transform', `translate(${m.l - 4},0)`).call(d3.axisLeft(yP).ticks(4).tickFormat((v) => v + '%').tickSize(0)).call((g) => g.select('.domain').remove());
+  const tv = narrow ? [1980, 1990, 2000, 2010, 2023] : rows.map((r) => r.y);
+  svg.append('g').attr('transform', `translate(0,${H - m.b + 4})`)
+    .call(d3.axisBottom(x).tickValues(tv).tickFormat((v) => narrow ? "'" + String(v).slice(2) : String(v)).tickSize(0))
+    .call((g) => g.select('.domain').remove());
+  const series = [
+    {k: 'unauthorized_pct', c: c0, dy: -10},
+    {k: 'inflation_pct', c: c1, dy: 16},
+    {k: 'saving_rate_pct', c: c2, dy: -10}
+  ];
+  series.forEach((S) => {
+    const pts = rows.filter((r) => r[S.k] !== null);
+    svg.append('path').datum(pts).attr('d', d3.line().x((r) => x(r.y)).y((r) => yP(r[S.k])))
+      .style('fill', 'none').style('stroke', S.c).style('stroke-width', 2.5);
+    svg.append('g').selectAll('circle').data(pts).join('circle')
+      .attr('cx', (r) => x(r.y)).attr('cy', (r) => yP(r[S.k])).attr('r', 4).style('fill', S.c);
+    if (!narrow) {
+      svg.append('g').selectAll('text').data(pts).join('text')
+        .attr('x', (r) => x(r.y)).attr('y', (r) => yP(r[S.k]) + S.dy).attr('text-anchor', 'middle')
+        .style('fill', S.c).style('font-weight', 500).text((r) => r[S.k].toFixed(1) + '%');
+    }
+  });
+  const tip = document.createElement('div'); tip.className = 'im-tip'; tip.hidden = true; el.appendChild(tip);
+  const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('opacity', 0);
+  const fmtP = (v) => v === null ? 'no data' : v.toFixed(1) + '%';
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [px] = d3.pointer(ev);
+      const yr = x.invert(px);
+      const r = rows.reduce((a, b) => Math.abs(b.y - yr) < Math.abs(a.y - yr) ? b : a);
+      guide.attr('x1', x(r.y)).attr('x2', x(r.y)).style('opacity', 1);
+      tip.replaceChildren();
+      const add = (t) => { const s = document.createElement('div'); s.textContent = t; tip.appendChild(s); };
+      add(r.year);
+      add('Unauthorized share: ' + (r.unauthorized_pct === null ? 'no estimate' : fmtP(r.unauthorized_pct)));
+      add('Inflation: ' + fmtP(r.inflation_pct));
+      add('Saving rate: ' + fmtP(r.saving_rate_pct));
+      tip.hidden = false;
+      tip.style.left = Math.max(0, Math.min(x(r.y) + 10, W - tip.offsetWidth - 4)) + 'px';
+      tip.style.top = (m.t + 4) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; guide.style('opacity', 0); });
+});
+
+dash.draw('rows', (tb) => {
+  const d = dash.data('shares');
+  tb.replaceChildren();
+  if (d.status !== 'ok') return;
+  const fmt = d3.format('.1f');
+  d.data.forEach((r) => {
+    const tr = document.createElement('tr');
+    [r.year, fmt(r.census_pop_m), fmt(r.foreign_born_pct),
+     r.unauthorized_m === null ? '—' : fmt(r.unauthorized_m),
+     r.unauthorized_pct === null ? '—' : fmt(r.unauthorized_pct),
+     r.inflation_pct === null ? '—' : fmt(r.inflation_pct),
+     r.real_median_hh_income === null ? '—' : '$' + d3.format(',')(r.real_median_hh_income),
+     r.saving_rate_pct === null ? '—' : fmt(r.saving_rate_pct),
+     r.unauthorized_source || ''].forEach((v) => {
+      const td = document.createElement('td'); td.textContent = v; tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+});
+
+dash.draw('chart', (el) => {
+  const d = dash.data('shares');
+  el.replaceChildren();
+  el.style.setProperty('--im-c0', dash.colors[0]);
+  document.querySelectorAll('.im-wrap').forEach((w) => w.style.setProperty('--im-c0', dash.colors[0]));
+  if (d.status === 'error') { const p = document.createElement('p'); p.textContent = 'The chart could not load its data.'; el.appendChild(p); return; }
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const rows = d.data.map((r) => ({...r, y: +r.year}));
+  const W = Math.max(280, el.clientWidth), H = 320;
+  const m = {t: 16, r: 16, b: 28, l: 40};
+  const x = d3.scaleLinear().domain([1900, 2023]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, 16]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Line chart: foreign-born share of U.S. population from 1900 to 2023, and unauthorized immigrant share from 1980 to 2023, rising from 0.9% to 4.2%.');
+  svg.append('rect').attr('x', x(1900)).attr('y', m.t).attr('width', x(1975) - x(1900)).attr('height', H - m.b - m.t)
+    .style('fill', 'var(--color-border-line)').style('opacity', 0.35);
+  svg.append('text').attr('x', (x(1900) + x(1975)) / 2).attr('y', y(1.2)).attr('text-anchor', 'middle').text(W < 500 ? 'No estimates' : 'No unauthorized estimates before 1980');
+  svg.append('g').selectAll('line').data(y.ticks(4)).join('line')
+    .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).style('stroke', 'var(--cds-chart-grid)');
+  const ticks = W < 500 ? [1900, 1940, 1980, 2020] : [1900, 1920, 1940, 1960, 1980, 2000, 2020];
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat(d3.format('d')).tickSizeOuter(0))
+    .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)')).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-axis)'));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat((v) => v + '%').tickSize(0))
+    .call((g) => g.select('.domain').remove());
+  const fb = d3.line().x((r) => x(r.y)).y((r) => y(r.foreign_born_pct));
+  svg.append('path').datum(rows).attr('d', fb).style('fill', 'none').style('stroke', 'var(--cds-chart-muted)').style('stroke-width', 2);
+  svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.y)).attr('cy', (r) => y(r.foreign_born_pct)).attr('r', 3).style('fill', 'var(--cds-chart-muted)');
+  const ua = rows.filter((r) => r.unauthorized_pct !== null);
+  const ul = d3.line().x((r) => x(r.y)).y((r) => y(r.unauthorized_pct));
+  svg.append('path').datum(ua).attr('d', ul).style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2.5);
+  svg.append('g').selectAll('circle').data(ua).join('circle').attr('cx', (r) => x(r.y)).attr('cy', (r) => y(r.unauthorized_pct)).attr('r', 4).style('fill', dash.colors[0]);
+  const lab = W < 560 ? ua.filter((r) => r.year === '1980' || r.year === '2023') : ua;
+  svg.append('g').selectAll('text').data(lab).join('text')
+    .attr('x', (r) => x(r.y)).attr('y', (r) => y(r.unauthorized_pct) - 9).attr('text-anchor', (r) => r.year === '2023' ? 'end' : 'middle')
+    .style('fill', 'var(--color-fg)').text((r) => r.unauthorized_pct.toFixed(1) + '%');
+  const tip = document.createElement('div'); tip.className = 'im-tip'; tip.hidden = true; el.appendChild(tip);
+  const fmt = d3.format('.1f');
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [px] = d3.pointer(ev);
+      const yr = x.invert(px);
+      const r = rows.reduce((a, b) => Math.abs(b.y - yr) < Math.abs(a.y - yr) ? b : a);
+      tip.replaceChildren();
+      const add = (t, cls) => { const s = document.createElement('div'); if (cls) s.className = cls; s.textContent = t; tip.appendChild(s); };
+      add(r.year);
+      add('Foreign-born: ' + fmt(r.foreign_born_pct) + '%');
+      add(r.unauthorized_pct === null ? 'Unauthorized: no estimate' : 'Unauthorized: ' + fmt(r.unauthorized_pct) + '% (' + fmt(r.unauthorized_m) + 'M)');
+      add('Population: ' + fmt(r.census_pop_m) + 'M', 'muted');
+      tip.hidden = false;
+      const left = Math.min(x(r.y) + 10, W - tip.offsetWidth - 4);
+      tip.style.left = Math.max(0, left) + 'px';
+      tip.style.top = (m.t + 4) + 'px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; });
+});
+
+window.__dashRun();
+</script>
+</body></html>
