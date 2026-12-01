@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Oak Findings Ledger</title>
+<style>
+:root{--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:20px;--cds-radius:8px;
+--cds-font-size-title:32px;--cds-font-size-heading:19px;--cds-font-size-body:16px;--cds-font-size-caption:13px;--cds-font-weight-medium:600;
+--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--color-bg:#f6f5f1;--color-fg:#1d1d1b;--color-fg-muted:#5f5e58;--color-panel:#ffffff;--color-border-line:#dedcd4;
+--cds-text-secondary:#5f5e58;--cds-surface-popover:#ffffff;--cds-border:#d4d2ca;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.14);
+--cds-chart-grid:#e9e7e0;--cds-chart-axis:#9a988f;--cds-chart-muted:#a8a69d;--cds-chart-reference:#8a887f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--color-bg:#1a1a18;--color-fg:#ecebe6;--color-fg-muted:#a6a49c;--color-panel:#242421;--color-border-line:#3a3935;
+--cds-text-secondary:#a6a49c;--cds-surface-popover:#2c2c29;--cds-border:#45443f;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.5);
+--cds-chart-grid:#33322e;--cds-chart-axis:#6f6e68;--cds-chart-muted:#78776f;--cds-chart-reference:#8a887f;color-scheme:dark}}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.im-page{padding:32px 16px 64px}.im-wrap{margin:0 auto}
+.im-back{font-size:13px;color:var(--color-fg-muted);max-width:960px;margin:0 auto 16px}.im-back a{color:inherit}
+</style>
+<style>:root{--cds-gap-xl:28px;--color-bad:#b3261e;--color-ok:#2f7d4e}
+@media (prefers-color-scheme:dark){:root{--color-bad:#f2827a;--color-ok:#6cc29a}}
+body{font-size:15px}.im-page{padding:32px 16px 64px}</style>
+<style>
+.rol{display:grid;gap:var(--cds-gap-xl);max-width:1080px}
+.rol h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0;text-wrap:balance}
+.rol h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.rol-head{display:grid;gap:var(--cds-gap-sm)}
+.rol-kicker{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.06em;margin:0}
+.rol-lede{font-size:var(--cds-font-size-heading);line-height:1.45;max-width:62ch;margin:0}
+.rol-lede b{font-variant-numeric:tabular-nums}
+.rol-sub{color:var(--color-fg-muted);max-width:70ch;margin:0}
+.rol-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.rol-tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-xs);align-content:start}
+.rol-num{font-family:var(--font-anthropic-serif);font-weight:400;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.rol-lab{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.rol-wrap{overflow-x:auto}
+.rol table{border-collapse:collapse;width:100%;min-width:640px}
+.rol th{text-align:left;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);border-bottom:1px solid var(--color-border-line);padding:var(--cds-pad-sm)}
+.rol td{border-bottom:1px solid var(--color-border-line);padding:var(--cds-pad-sm);vertical-align:top}
+.rol td.rol-id,.rol td.rol-date{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rol-chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);white-space:nowrap}
+.rol-chip[data-s="open"]{color:var(--color-bad);border-color:var(--color-bad)}
+.rol-chip[data-s="resolved"]{color:var(--color-ok);border-color:var(--color-ok)}
+.rol-cards{display:grid;gap:var(--cds-gap-lg)}
+.rol-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:grid;gap:var(--cds-gap-md);min-width:0}
+.rol-card h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0;text-wrap:balance}
+.rol-meta{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.rol-cons{margin:0;max-width:75ch}
+.rol-ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md)}
+.rol-q{margin:0;padding:var(--cds-pad-md);border-left:3px solid var(--color-border-line);background:var(--color-bg);border-radius:0 var(--cds-radius) var(--cds-radius) 0;min-width:0}
+.rol-q[data-side="State law"]{border-left-color:var(--color-fg)}
+.rol-q p{margin:0}
+.rol-q .rol-side{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:var(--cds-gap-xs)}
+.rol-q cite{display:block;font-style:normal;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-xs);overflow-wrap:anywhere}
+.rol-q a{color:inherit}
+.rol-foot{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0;max-width:75ch}
+.rol-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--cds-gap-md)}
+.rol-step{border-top:1px solid var(--color-border-line);padding-top:var(--cds-pad-md)}
+.rol-step h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.rol-step p{margin:0;color:var(--color-fg-muted)}
+.rol-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0}
+.rol-ok{display:grid;gap:var(--cds-gap-sm)}
+.rol-okrow{display:grid;grid-template-columns:auto 1fr;gap:var(--cds-gap-xs) var(--cds-gap-md);padding:var(--cds-pad-sm) 0;border-bottom:1px solid var(--color-border-line);min-width:0}
+.rol-okmark{color:var(--color-ok);font-size:var(--cds-font-size-caption);white-space:nowrap;padding-top:2px}
+.rol-okrow p{margin:0}
+.rol-okrow .rol-okq{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);overflow-wrap:anywhere}
+.rol-okrow a{color:inherit}
+</style>
+</head><body><div class="im-page">
+<p class="im-back"><a href="./">← All artifacts</a></p>
+<div class="rol">
+  <header class="rol-head" id="summary">
+    <p class="rol-kicker">MuniMonitor · City of Royal Oak, Michigan</p>
+    <h1>Royal Oak Findings Ledger</h1>
+    <p class="rol-lede">MuniMonitor has found <b data-draw="tally" data-source="tally" data-field="total" data-row="0">—</b> places where the City's published practice and state law, or two City documents, do not line up. <b data-draw="tally" data-source="tally" data-field="open" data-row="0">—</b> are open.</p>
+    <p class="rol-sub">Every finding rests on the published record: the statute quoted beside the City's own words, each with its source and date. MuniMonitor states what the record shows and what follows for residents. It does not label anyone or anything a violation; the people responsible decide what to do.</p>
+  </header>
+
+  <section class="rol-tiles" id="tally">
+    <div class="rol-tile"><span class="rol-num" data-draw="tally" data-source="tally" data-field="conflict" data-row="0">—</span><span class="rol-lab">Law vs. City practice: the City's published practice gives residents less than state law</span></div>
+    <div class="rol-tile"><span class="rol-num" data-draw="tally" data-source="tally" data-field="internal" data-row="0">—</span><span class="rol-lab">City documents disagree with each other</span></div>
+    <div class="rol-tile"><span class="rol-num" data-draw="tally" data-source="tally" data-field="omission" data-row="0">—</span><span class="rol-lab">Missing public notice: a right or deadline residents cannot learn from the City</span></div>
+    <div class="rol-tile"><span class="rol-num" data-draw="tally" data-source="tally" data-field="resolved" data-row="0">—</span><span class="rol-lab">Resolved</span></div>
+  </section>
+
+  <section id="list">
+    <h2>All findings</h2>
+    <div class="rol-wrap">
+      <table data-source="findings" data-row-key="id">
+        <thead><tr>
+          <th data-field="id">ID</th><th data-field="department">Department</th><th data-field="kind">Kind</th>
+          <th data-field="title">Finding</th><th data-field="statute">Statute</th><th data-field="status">Status</th><th data-field="found_on">Found</th>
+        </tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <h2>The evidence, finding by finding</h2>
+    <div class="rol-cards" data-draw="cards" data-source="findings"></div>
+  </section>
+
+  <section id="consistent">
+    <h2>Checked and found consistent</h2>
+    <p class="rol-sub">MuniMonitor reports what lines up as well as what does not. These checks found the City's published practice consistent with the law.</p>
+    <div class="rol-ok" data-draw="consistent" data-source="checks"></div>
+  </section>
+
+  <section id="how">
+    <h2>How MuniMonitor finds these</h2>
+    <div class="rol-steps">
+      <div class="rol-step"><h3>It checks the law against the City's own words</h3><p>MuniMonitor holds the state statutes and the City's published pages and documents. Coded checks compare them, such as every time of day the law gives residents against the office's published hours.</p></div>
+      <div class="rol-step"><h3>It shows both sides, quoted</h3><p>Each finding sets the statute beside the City's text, with links and retrieval dates, and says plainly who is affected and when. Nothing rests on an assumption the record does not show.</p></div>
+      <div class="rol-step"><h3>A person decides</h3><p>The city manager chooses: change the practice, publish another way to exercise the right, or escalate. MuniMonitor gives the evidence; it never accuses or reports on its own.</p></div>
+    </div>
+  </section>
+
+  <section id="why">
+    <h2>For department heads and city managers</h2>
+    <p class="rol-sub">These findings started with one resident's question about a filing deadline, the kind of question that often meets resistance at the counter. MuniMonitor turns it into evidence a department can act on before it becomes a complaint: the law, the City's own words, the people affected and the dates, in one place. The aim is quicker compliance with less friction for staff and residents alike.</p>
+  </section>
+
+  <p class="rol-note">Not an official source. Findings rest on the City's published materials as collected on 2026-11-02 and are kept for the City Clerk, Assessing and Building departments; confirm anything with the responsible office.</p>
+</div>
+</div>
+<script>
+(function(){
+var DATA={"findings": [{"affected": "Write-in candidates", "also_seen": "The same Friday hours (8 AM to noon) appear on the Clerk's birth certificate request form (revised 1/20/2026) and in the City's 2018 dog park rules, so this practice goes back at least to 2018.", "consequence": "As published, a write-in candidate cannot file a declaration of intent with the City Clerk between noon and 4 p.m. on the second Friday before an election, as state law provides.", "department": "City Clerk", "evidence": [{"is_quote": true, "quote": "The write-in candidate shall file the declaration of intent to be a write-in candidate with the filing official for that elective office on or before 4 p.m. on the second Friday immediately before the election.", "side": "State law", "source": "MCL 168.737a(1), Michigan Election Law", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-168-737a"}, {"is_quote": true, "quote": "The Royal Oak City Clerk's Office is located at Royal Oak City Hall, 203 S. Troy St, The hours are: Monday through Thursday, 8 AM to 4:30 PM. and Friday, 8 AM to Noon.", "side": "City", "source": "City of Royal Oak, Elections & Voting web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/163/Elections-Voting"}], "found_by": "A resident's question, confirmed by MuniMonitor's coded check of statutory times against the Clerk's published hours.", "found_on": "2026-11-24", "kind": "conflict", "status": "open", "statute": "MCL 168.737a(1)", "title": "Write-in candidates may file until 4 p.m.; the Clerk's Office closes at noon", "window": "Friday, October 23, 2026, noon to 4 p.m. (second Friday before the November 3, 2026 election)", "id": "F-001"}, {"affected": "Voters who returned an absentee ballot and want to change it", "also_seen": "The same Friday hours (8 AM to noon) appear on the Clerk's birth certificate request form (revised 1/20/2026) and in the City's 2018 dog park rules, so this practice goes back at least to 2018.", "consequence": "As published, a voter cannot appear in person at the Clerk's Office to spoil a returned absentee ballot and vote a new one between noon and 5 p.m. on the second Friday before an election, as state law provides.", "department": "City Clerk", "evidence": [{"is_quote": true, "quote": "An elector who has returned an absent voter ballot may, before 5 p.m. on the second Friday before an election, appear in person at the elector's city or township clerk's office to do both of the following:", "side": "State law", "source": "MCL 168.765b(3), Michigan Election Law", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-168-765b"}, {"is_quote": true, "quote": "The Royal Oak City Clerk's Office is located at Royal Oak City Hall, 203 S. Troy St, The hours are: Monday through Thursday, 8 AM to 4:30 PM. and Friday, 8 AM to Noon.", "side": "City", "source": "City of Royal Oak, Elections & Voting web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/163/Elections-Voting"}], "found_by": "MuniMonitor's coded check of statutory times against the Clerk's published hours.", "found_on": "2026-11-24", "kind": "conflict", "status": "open", "statute": "MCL 168.765b(3)", "title": "Voters may come in person until 5 p.m. to replace a returned absentee ballot; the office closes at noon", "window": "Friday, October 23, 2026, noon to 5 p.m.", "id": "F-002"}, {"affected": "Voters who returned an absentee ballot and want a new one", "also_seen": "The same Friday hours (8 AM to noon) appear on the Clerk's birth certificate request form (revised 1/20/2026) and in the City's 2018 dog park rules, so this practice goes back at least to 2018.", "consequence": "As published, the City names no way for a voter to submit this signed written request after noon on the second Friday before an election; state law allows it until 5 p.m.", "department": "City Clerk", "evidence": [{"is_quote": true, "quote": "Not later than 5 p.m. on the second Friday before an election, an elector may submit a signed, written statement to the elector's city or township clerk requesting that the clerk do both of the following:", "side": "State law", "source": "MCL 168.765b(1), Michigan Election Law", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-168-765b"}, {"is_quote": true, "quote": "The Royal Oak City Clerk's Office is located at Royal Oak City Hall, 203 S. Troy St, The hours are: Monday through Thursday, 8 AM to 4:30 PM. and Friday, 8 AM to Noon.", "side": "City", "source": "City of Royal Oak, Elections & Voting web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/163/Elections-Voting"}], "found_by": "MuniMonitor's coded check of statutory times against the Clerk's published hours.", "found_on": "2026-11-24", "kind": "conflict", "status": "open", "statute": "MCL 168.765b(1)", "title": "Written requests to replace an absentee ballot are due by 5 p.m.; the office closes at noon", "window": "Friday, October 23, 2026, noon to 5 p.m.", "id": "F-003"}, {"affected": "Voters whose absentee ballot was lost or never arrived", "also_seen": "The same Friday hours (8 AM to noon) appear on the Clerk's birth certificate request form (revised 1/20/2026) and in the City's 2018 dog park rules, so this practice goes back at least to 2018.", "consequence": "As published, the City names no way for a voter to submit this signed written request after noon on the Friday before an election; state law allows it until 5 p.m.", "department": "City Clerk", "evidence": [{"is_quote": true, "quote": "Not later than 5 p.m. on the Friday immediately before an election, an elector who has lost the elector's absent voter ballot or not yet received the elector's absent voter ballot in the mail may submit a signed, written statement to the elector's city or township clerk requesting that the clerk do both of the following:", "side": "State law", "source": "MCL 168.765b(5), Michigan Election Law", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-168-765b"}, {"is_quote": true, "quote": "The Royal Oak City Clerk's Office is located at Royal Oak City Hall, 203 S. Troy St, The hours are: Monday through Thursday, 8 AM to 4:30 PM. and Friday, 8 AM to Noon.", "side": "City", "source": "City of Royal Oak, Elections & Voting web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/163/Elections-Voting"}], "found_by": "MuniMonitor's coded check of statutory times against the Clerk's published hours.", "found_on": "2026-11-24", "kind": "conflict", "status": "open", "statute": "MCL 168.765b(5)", "title": "Voters with a lost or missing absentee ballot may ask in writing until 5 p.m. the Friday before; the office closes at noon", "window": "Friday, October 30, 2026, noon to 5 p.m.", "id": "F-004"}, {"affected": "Voters reading the City's Elections page", "also_seen": "", "consequence": "The same City page tells voters a request must be received by 5 p.m. on a Friday and that the Clerk's Office is open Friday only until noon. It does not say how a request reaches the Clerk between noon and 5 p.m.", "department": "City Clerk", "evidence": [{"is_quote": true, "quote": "This request must be received by 5 PM on the second Friday before the election (October 23rd) if the absentee ballot has been returned to the clerk.", "side": "City", "source": "City of Royal Oak, Elections & Voting web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/163/Elections-Voting"}, {"is_quote": true, "quote": "Friday, October 30th @ 5pm - Deadline for voters who have lost their absentee ballot or not yet received their ballot in the mail to submit a written request to spoil their absent voter ballot and receive a new absent voter ballot by mail", "side": "City", "source": "City of Royal Oak, Elections & Voting web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/163/Elections-Voting"}, {"is_quote": true, "quote": "The Royal Oak City Clerk's Office is located at Royal Oak City Hall, 203 S. Troy St, The hours are: Monday through Thursday, 8 AM to 4:30 PM. and Friday, 8 AM to Noon.", "side": "City", "source": "City of Royal Oak, Elections & Voting web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/163/Elections-Voting"}], "found_by": "Director review of the City's Elections page during the write-in question.", "found_on": "2026-11-24", "kind": "internal", "status": "open", "statute": "MCL 168.765b", "title": "The Elections page sets 5 p.m. Friday deadlines and says the office closes at noon on Fridays", "window": "Fridays, October 23 and October 30, 2026", "id": "F-005"}, {"affected": "Anyone considering a write-in candidacy for a City office", "also_seen": "", "consequence": "A resident who relies on the City's website cannot learn from it that a write-in declaration of intent is required, where it is filed, or that the deadline is 4 p.m. on the second Friday before the election.", "department": "City Clerk", "evidence": [{"is_quote": true, "quote": "The write-in candidate shall file the declaration of intent to be a write-in candidate with the filing official for that elective office on or before 4 p.m. on the second Friday immediately before the election.", "side": "State law", "source": "MCL 168.737a(1), Michigan Election Law", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-168-737a"}, {"is_quote": false, "quote": "No mention of write-in candidates or declarations of intent in any of 1,235 City web pages and documents collected on 2026-11-02, including the Elections & Voting page's list of Important Upcoming Dates.", "side": "City", "source": "City of Royal Oak, Elections & Voting web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/163/Elections-Voting"}], "found_by": "A search of all 1,235 City web pages and documents collected on 2026-11-02, during the write-in question.", "found_on": "2026-11-24", "kind": "omission", "status": "open", "statute": "MCL 168.737a(1)", "title": "The City publishes no write-in candidate deadline or filing instructions", "window": "Every election", "id": "F-006"}, {"affected": "Property owners and their agents protesting an assessment", "also_seen": "", "consequence": "As published, a property owner who comes to a scheduled Board of Review session without an appointment, including the March 9 evening session and both March 10 sessions, is told they cannot appear, while state law says a person who appears at a scheduled meeting must be afforded an opportunity to be heard.", "department": "Assessing", "evidence": [{"is_quote": true, "quote": "Persons or their agents who have appeared to file a protest before the board of review at a scheduled meeting or at a scheduled appointment must be afforded an opportunity to be heard by the board of review.", "side": "State law", "source": "MCL 211.30(3)-(4), General Property Tax Act", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-30"}, {"is_quote": true, "quote": "BOARD OF REVIEW IS BY APPOINTMENT ONLY. Any person wishing to appear before the Board of Review must make an appointment before 4:30 pm on March 9, 2026 by contacting the assessor's office at (248) 246-3110.", "side": "City", "source": "City of Royal Oak, Board of Review web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/197/Board-of-Review"}, {"is_quote": true, "quote": "On March 10, 2026 from 9:00 am to 12:00 noon and 6:00 pm to 9:00 pm.", "side": "City", "source": "City of Royal Oak, Board of Review web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/197/Board-of-Review"}], "found_by": "Director review of the City's Board of Review page against MCL 211.30, after the method found the Clerk's Friday-hours conflicts.", "found_on": "2026-11-24", "kind": "conflict", "status": "open", "statute": "MCL 211.30(3)", "title": "State law says a person who appears at a scheduled Board of Review meeting must be heard; the City says appointment only, booked by 4:30 p.m. March 9", "window": "March 2026 Board of Review: appointments closed 4:30 p.m. Monday, March 9; sessions continued that evening and on March 10", "id": "F-007"}, {"affected": "Property owners who do not live in Royal Oak", "also_seen": "", "consequence": "As published, a nonresident owner's protest letter that arrives on March 10, while the Board of Review is still in session, falls outside the City's cutoff. State law lets a nonresident file a protest by letter and sets no cutoff earlier than the Board's sessions.", "department": "Assessing", "evidence": [{"is_quote": true, "quote": "A nonresident taxpayer may file an appearance, protest, and papers in support of the protest by letter, and the nonresident taxpayer's personal appearance is not required.", "side": "State law", "source": "MCL 211.30(3)-(4), General Property Tax Act", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-30"}, {"is_quote": true, "quote": "Non-resident property owners may appeal by mail received no later than March 9, 2026.", "side": "City", "source": "City of Royal Oak, Board of Review web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/197/Board-of-Review"}, {"is_quote": true, "quote": "On March 10, 2026 from 9:00 am to 12:00 noon and 6:00 pm to 9:00 pm.", "side": "City", "source": "City of Royal Oak, Board of Review web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/197/Board-of-Review"}, {"is_quote": true, "quote": "AND ANY ADDITIONAL DAYS AS NEEDED.", "side": "City", "source": "City of Royal Oak, Board of Review web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/197/Board-of-Review"}], "found_by": "Director review of the City's Board of Review page against MCL 211.30.", "found_on": "2026-11-24", "kind": "conflict", "status": "open", "statute": "MCL 211.30(4)", "title": "Nonresident owners may protest by letter; the City cuts letters off on March 9 while the Board sits March 10 and after", "window": "March 2026 Board of Review: letters cut off March 9; sessions March 9, March 10 and any additional days", "id": "F-008"}, {"affected": "Royal Oak residents who want to protest their assessment without appearing in person", "also_seen": "History (Internet Archive): every archived version of the City's Board of Review page -- 36 versions from December 2016 to January 2026, and the old royaloakmi.gov page in May 2016 -- offers protest by mail to non-resident owners only, and the City's FAQ says the same in all 10 archived versions (2022-2023). No archived version tells residents they may protest by mail. The City's 2014 and 2015 assessing pages do not mention mail at all. Next step for the record: the City Commission resolution, if one exists, that authorizes resident protests by letter (MCL 211.30(8)), and copies of past assessment change notices.", "consequence": "The City's published materials tell residents they must make an appointment and appear, and offer protest by mail to nonresidents only. State law says that where a city allows residents to protest by letter, it shall say so on each assessment notice and on each notice or publication of the Board of Review meeting. A resident reports that the City Assessor confirmed residents may protest by mail. If so, the City's published notices omit a statement state law requires; if not, the City's published record shows no ordinance or resolution allowing it (the Board of Review chapter of the City Code, ch. 17, has none). Either way, residents cannot learn the option from the City.", "department": "Assessing", "evidence": [{"is_quote": true, "quote": "If that ordinance or resolution is adopted, the township or city shall include a statement notifying taxpayers of this option in each assessment notice under section 24c and on each notice or publication of the meeting of the board of review.", "side": "State law", "source": "MCL 211.30(8), General Property Tax Act", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-30"}, {"is_quote": true, "quote": "If you wish to contest your assessment, you must make an appointment to appeal to the March Board of Review. A nonresident may protest to the Board of Review by a letter that is accompanied by a completed Board of Review petition.", "side": "City", "source": "City of Royal Oak, FAQs (retrieved 2026-11-02)", "url": "https://www.romi.gov/FAQ.aspx?QID=100"}, {"is_quote": true, "quote": "BOARD OF REVIEW IS BY APPOINTMENT ONLY. Any person wishing to appear before the Board of Review must make an appointment before 4:30 pm on March 9, 2026 by contacting the assessor's office at (248) 246-3110. Non-resident property owners may appeal by mail received no later than March 9, 2026.", "side": "City", "source": "City of Royal Oak, Board of Review web page and 2026 legal notice (retrieved 2026-11-02)", "url": "https://www.romi.gov/197/Board-of-Review"}, {"is_quote": true, "quote": "When you appear before the March Board of Review you should provide evidence to support your opinion of the value of your property.", "side": "City", "source": "City of Royal Oak, How to Read Your Assessment Change Notice (retrieved 2026-11-02)", "url": "https://www.romi.gov/DocumentCenter/View/39123/How-to-Read-Your-Assessment-Change-Notice"}, {"is_quote": false, "quote": "A resident reports that the City Assessor confirmed residents are allowed to submit their Board of Review protest by mail. This is a report, not part of the City's published record.", "side": "Reported", "source": "Resident report, 2026-11-24", "url": ""}, {"is_quote": true, "quote": "Non-resident property owners may appeal by mail received no later than March 14, 2016.", "side": "City (2016)", "source": "City of Royal Oak, Board of Review page on royaloakmi.gov, archived May 27, 2016 (Internet Archive)", "url": "https://web.archive.org/web/20160527/http://royaloakmi.gov/departments/assessing/board-review"}], "found_by": "A resident's report of a conversation with the City Assessor, checked against MCL 211.30(8) and every collected City page, notice, guide and the City Code.", "found_on": "2026-11-24", "kind": "omission", "status": "open", "statute": "MCL 211.30(8)", "title": "Residents are never told they may protest to the Board of Review by mail; state law requires that notice wherever the option exists", "window": "Every March Board of Review: on each assessment change notice and each Board of Review meeting notice", "id": "F-009"}, {"affected": "Property owners and the Board of Review's review of the roll", "also_seen": "", "consequence": "The City's own code says the Board's review begins on the Tuesday after the first Monday in March and that the Board meets at least six hours each day of the review. The City's 2026 schedule convened a 30-minute organizational meeting that day and held no further session until March 9. State law sets no hours for that first meeting (MCL 211.29), so this is a difference between the City's code and its practice: either the practice or the code needs to change.", "department": "Assessing", "evidence": [{"is_quote": true, "quote": "The Board of Review shall meet, as required by law, to examine, review and correct the assessment roll, at the Royal Oak City Hall at 9:00 a.m. on the Tuesday immediately following the first Monday in March and shall continue in session as long as may be necessary to complete the review. The Board shall meet for a period of at least six hours in each day during said review", "side": "City Code", "source": "Royal Oak City Code § 17-3(A), Assessment Review (eCode360, collected 2026-11-02)", "url": "https://ecode360.com/8258208"}, {"is_quote": true, "quote": "AN ORGANIZATIONAL MEETING WILL BE CONVENED ON MARCH 3, 2026 FROM 9:00 A.M. TO 9:30 A.M. APPEAL SESSIONS WILL FOLLOW ON MARCH 9, 2026", "side": "City", "source": "City of Royal Oak, Board of Review web page and 2026 legal notice (retrieved 2026-11-02)", "url": "https://www.romi.gov/197/Board-of-Review"}, {"is_quote": true, "quote": "On the Tuesday immediately following the first Monday in March, the board of review of each township shall meet at the office of the supervisor, at which time the supervisor shall submit to the board the assessment roll for the current year, as prepared by the supervisor, and the board shall proceed to examine and review the assessment roll.", "side": "State law", "source": "MCL 211.29(1), General Property Tax Act (no hours set for this meeting)", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-29"}], "found_by": "Director review of City Code chapter 17 against the City's 2026 Board of Review notice, during the Board of Review review.", "found_on": "2026-11-24", "kind": "internal", "status": "open", "statute": "Royal Oak City Code § 17-3(A); MCL 211.29", "title": "The City Code requires the Board of Review to sit at least six hours each day of its review from the first Tuesday in March; the 2026 schedule has a 30-minute meeting that day", "window": "Tuesday, March 3, 2026 (9:00-9:30 a.m.), then no session until Monday, March 9", "id": "F-010"}, {"affected": "Voters requesting an absentee ballot in person on the day before the election", "also_seen": "", "consequence": "State law ends in-person absentee ballot issuing at 4 p.m. on the day before election day but requires a ballot for every voter already in line at 4 p.m. The City's pages state the 4 p.m. cutoff without the in-line rule, so a voter reading them cannot learn that joining the line before 4 p.m. is enough.", "department": "City Clerk", "evidence": [{"is_quote": true, "quote": "Except as otherwise provided in this subsection and subsection (7), a clerk shall not issue an absent voter ballot in person to any elector after 4 p.m. on the day before election day. An elector who is in line at 4 p.m. on the day before election day must be issued an absent voter ballot.", "side": "State law", "source": "MCL 168.761(6), Michigan Election Law", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-168-761"}, {"is_quote": true, "quote": "You may also vote in person at the Clerk’s Office anytime up to 4 p.m. the day before the election.", "side": "City", "source": "City of Royal Oak, Voting by Absentee Ballot web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/175/Voting-Absentee-Ballot"}, {"is_quote": true, "quote": "Monday, Nov. 2 - Deadline for registered voters to request an absent voter ballot in-person at the Clerk's office until 4 pm.", "side": "City", "source": "City of Royal Oak, 2026 Millage Proposals web page (retrieved 2026-11-02)", "url": "https://www.romi.gov/1922/2026-Millage-Proposals"}], "found_by": "MuniMonitor's conflict-hunt pilot (DeepSeek, explicit conflict prompt, code-checked quotes), confirmed by director review.", "found_on": "2026-11-24", "kind": "omission", "status": "open", "statute": "MCL 168.761(6)", "title": "Voters in line at 4 p.m. the day before the election must get an absentee ballot; the City's pages give only the 4 p.m. cutoff", "window": "Monday, November 2, 2026, at 4 p.m.", "id": "F-011"}, {"affected": "Candidates for Mayor and City Commission", "also_seen": "City Charter § 4.2 (twelfth Tuesday, with a fallback to the state date)", "consequence": "City Code § 58-1 (amended in its entirety in 2011) sets 4:00 p.m. on the 12th Tuesday before the election, and § 58-2 says this is required by MCL 168.644e. MCL 168.644e and 168.644f(1), as they read now (amended after the Code, in 2012 and 2018), set 4 p.m. on the fifteenth Tuesday: before the odd-year primary, or before the general election where the charter nominates directly for it. Under either reading the state deadline comes three weeks or more before the Code's. A candidate who relies on the published Code would file after the state deadline. The City Charter (§ 4.2) also names the twelfth Tuesday but defers to the date MCL 168.644e requires; the Code has no such clause. Either the Code changes to the state date, or the City states which date it applies.", "department": "City Clerk", "evidence": [{"is_quote": true, "quote": "Nominating petitions for elective City offices shall be filed with the City Clerk not later than 4:00 p.m. on the 12th Tuesday preceding the election in question.", "side": "City Code", "source": "Royal Oak City Code § 58-1, Due date for filing petition (eCode360, collected 2026-11-02; amended in its entirety 4-18-2011 by Ord. No. 2011-08)", "url": "https://ecode360.com/8258632"}, {"is_quote": true, "quote": "The City Commission hereby determines that the alterations accomplished by § 58-1 are required by the Michigan Election Law, MCLA 168.644e, as amended.", "side": "City Code", "source": "Royal Oak City Code § 58-2, Impact on Charter provisions (eCode360, collected 2026-11-02)", "url": "https://ecode360.com/8258632"}, {"is_quote": true, "quote": "If a charter provides for nomination by caucus or by filing a petition or affidavit directly for the general election, the candidate filing deadline or certification deadline is 4 p.m. on the fifteenth Tuesday before the odd year general election.", "side": "State law", "source": "MCL 168.644e, Michigan Election Law (history: amended 2003, 2010, 2012, 2018)", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-168-644e"}, {"is_quote": true, "quote": "Except as provided in this section and section 644e, nominating petitions for offices to be filled at the odd year general election must be filed by 4 p.m. on the fifteenth Tuesday before the odd year primary election.", "side": "State law", "source": "MCL 168.644f(1), Michigan Election Law", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-168-644f"}, {"is_quote": true, "quote": "shall be filed with the City Clerk on or before 4:00 p.m. of the twelfth Tuesday, preceding the election in question, or the date and time required by the Michigan Election Law, MCL 168.644e, as amended, or any substantially similar state law.", "side": "City Charter", "source": "Royal Oak City Charter, Chapter 4, Section 2, Nomination of Candidates (amended 11-8-2011; eCode360, collected 2026-11-02)", "url": "https://ecode360.com/42010566"}], "found_by": "Conflict hunt on a fresh sample of Clerk passages (2026-11-25) flagged City Code § 58-1; the hunt quoted the village-office section, and the director traced the governing sections (MCL 168.644e, 168.644f) and the Charter.", "found_on": "2026-11-25", "kind": "conflict", "status": "open", "statute": "MCL 168.644e; MCL 168.644f(1); Royal Oak City Code § 58-1", "title": "The City Code sets the nominating-petition deadline for City offices at the 12th Tuesday before the election; state law sets the 15th Tuesday", "window": "Every odd-year City election filing period, starting with 2027", "id": "F-012"}, {"affected": "Absent uniformed services voters and overseas voters (service members, their families and citizens living abroad)", "also_seen": "", "consequence": "The City's Voting Absentee Ballot page states, without exception, that all absent voter ballots must be received by the Clerk's Office by 8 p.m. on election day. The same page tells voters outside the United States how to apply (the Federal Postcard Application), but does not say that state law treats their returned ballot as timely when it is postmarked on or before election day and received by mail within 6 days after the election. A military or overseas voter who reads the page is told a stricter deadline than the law sets. The City's Elections page links to military and overseas voting help but states no return deadline. Either the page adds the military and overseas rule, or it limits the 8 p.m. sentence to the ballots it applies to.", "department": "City Clerk", "evidence": [{"is_quote": true, "quote": "All absent voter ballots must be received by the Clerk’s Office not later than 8 p.m. on election day.", "side": "City", "source": "City of Royal Oak, Voting Absentee Ballot page (retrieved 2026-11-02)", "url": "https://www.romi.gov/175/Voting-Absentee-Ballot"}, {"is_quote": true, "quote": "If you are temporarily outside the US, you can use a Federal Postcard Application to apply for an absent voter ballot.", "side": "City", "source": "City of Royal Oak, Voting Absentee Ballot page, same page (retrieved 2026-11-02)", "url": "https://www.romi.gov/175/Voting-Absentee-Ballot"}, {"is_quote": true, "quote": "If the absent voter ballot return envelope containing a marked absent voter ballot for an absent uniformed services voter or overseas voter is postmarked on or before election day and the absent voter ballot is received by mail by the city or township clerk within 6 days after the election, the city or township clerk shall consider that absent voter ballot timely received.", "side": "State law", "source": "MCL 168.759a(18), Michigan Election Law (compiled through PA 16 of 2026)", "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-168-759a"}], "found_by": "Conflict hunt check stage (2026-11-25) kept this pair while it was being used as an unedited control in a planted-conflict test; the director read the full City page and the statute.", "found_on": "2026-11-25", "kind": "conflict", "status": "open", "statute": "MCL 168.759a(18)", "title": "The City says all absentee ballots must arrive by 8 p.m. on election day; state law counts military and overseas ballots postmarked by election day that arrive within 6 days", "window": "Every election", "id": "F-013"}], "checks": [{"checked_on": "2026-11-24", "city_quote": "On March 10, 2026 from 9:00 am to 12:00 noon and 6:00 pm to 9:00 pm.", "city_source": "City of Royal Oak, Board of Review web page (retrieved 2026-11-02)", "city_url": "https://www.romi.gov/197/Board-of-Review", "department": "Assessing", "law_quote": "A board of review shall meet a total of at least 12 hours during the week beginning the second Monday in March to hear protests.", "law_source": "MCL 211.30, General Property Tax Act", "law_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-30", "result": "Consistent: March 9 and 10, 2026, 9 a.m.-noon and 6-9 p.m., is 12 hours.", "statute": "MCL 211.30(4)", "title": "Board of Review meets at least 12 hours in the week of the second Monday in March", "id": "C-001"}, {"checked_on": "2026-11-24", "city_quote": "On March 10, 2026 from 9:00 am to 12:00 noon and 6:00 pm to 9:00 pm.", "city_source": "City of Royal Oak, Board of Review web page (retrieved 2026-11-02)", "city_url": "https://www.romi.gov/197/Board-of-Review", "department": "Assessing", "law_quote": "The board of review shall hold at least 3 hours of its required sessions for review of assessment rolls during the week of the second Monday in March after 6 p.m.", "law_source": "MCL 211.30, General Property Tax Act", "law_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-30", "result": "Consistent: 6-9 p.m. on March 9 and March 10, 2026, is 6 hours after 6 p.m.", "statute": "MCL 211.30(3)", "title": "At least 3 hours of sessions after 6 p.m.", "id": "C-002"}, {"checked_on": "2026-11-24", "city_quote": "Appeal sessions will follow on March 9, 2026 from 9:00 am to 12:00 noon and 6:00 pm to 9:00 pm.", "city_source": "City of Royal Oak, Board of Review web page (retrieved 2026-11-02)", "city_url": "https://www.romi.gov/197/Board-of-Review", "department": "Assessing", "law_quote": "The Board of Review must meet for a minimum of 6 hours that day.", "law_source": "State Tax Commission, Board of Review Questions and Answers", "law_url": "https://www.michigan.gov/treasury/-/media/Project/Websites/treasury/BLGSS/PSD_CSD/State-Tax-Commission/STC-Misc/Board-of-Review-Q--A.pdf", "result": "Consistent: March 9, 2026 starts at 9 a.m. and meets 9 a.m.-noon and 6-9 p.m., 6 hours that day; the State Tax Commission reads the rule as 6 hours that day.", "statute": "MCL 211.30(3)", "title": "First meeting starts between 9 a.m. and 3 p.m. and meets at least 6 hours that day", "id": "C-003"}, {"checked_on": "2026-11-24", "city_quote": "On March 10, 2026 from 9:00 am to 12:00 noon and 6:00 pm to 9:00 pm.", "city_source": "City of Royal Oak, Board of Review web page (retrieved 2026-11-02)", "city_url": "https://www.romi.gov/197/Board-of-Review", "department": "Assessing", "law_quote": "The board of review shall also meet for at least 6 hours during the remainder of that week.", "law_source": "MCL 211.30, General Property Tax Act", "law_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-211-30", "result": "Consistent: March 10, 2026, 9 a.m.-noon and 6-9 p.m., is 6 hours.", "statute": "MCL 211.30(3)", "title": "At least 6 more hours during the rest of the week", "id": "C-004"}, {"checked_on": "2026-11-24", "city_quote": "Monday, October 19th - The last day to register to vote in any manner other than in-person at the Clerk's office", "city_source": "City of Royal Oak, Elections & Voting web page (retrieved 2026-11-02)", "city_url": "https://www.romi.gov/163/Elections-Voting", "department": "City Clerk", "law_quote": "may apply for registration to the clerk of the county, township, or city in which the individual resides in person, during the clerk's regular business hours, or by mail or online until the fifteenth day before an election.", "law_source": "MCL 168.497, Michigan Election Law", "law_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-168-497", "result": "Consistent: the fifteenth day before the November 3, 2026 election is Monday, October 19, the date the City publishes.", "statute": "MCL 168.497", "title": "Last day to register by mail or online", "id": "C-005"}, {"checked_on": "2026-11-24", "city_quote": "The Royal Oak City Clerk's Office is located at Royal Oak City Hall, 203 S. Troy St, The hours are: Monday through Thursday, 8 AM to 4:30 PM. and Friday, 8 AM to Noon.", "city_source": "City of Royal Oak, Elections & Voting web page (retrieved 2026-11-02)", "city_url": "https://www.romi.gov/163/Elections-Voting", "department": "City Clerk", "law_quote": "If an elector applies for an absent voter ballot in person at a clerk's office before 4 p.m. on the day before election day,", "law_source": "MCL 168.761(6), Michigan Election Law", "law_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-168-761", "result": "Consistent: the Monday before the election is November 2, 2026, and the Clerk's published Monday hours run to 4:30 p.m., past the 4 p.m. statutory time. (The same hours check fails on Fridays: see F-001 to F-004.)", "statute": "MCL 168.761(6)", "title": "Office open for in-person absentee ballot requests until 4 p.m. the day before the election", "id": "C-006"}]}, calcs={}, draws=[];
+var dark=matchMedia('(prefers-color-scheme: dark)');
+var dash={get colors(){return dark.matches?['#6ea8dc','#e3925a','#5cc0a0']:['#2f6aa8','#c0612a','#1f8a6c'];},
+ calc:function(id,o){calcs[id]=o;},
+ data:function(id){var c=calcs[id];if(c){var v=c.fn.apply(null,c.inputs.map(function(i){return DATA[i];}));return {status:'ok',data:v};}
+   return DATA[id]?{status:'ok',data:DATA[id]}:{status:'missing',data:[]};},
+ draw:function(name,fn){draws.push([name,fn]);}};
+window.dash=dash;
+function run(){draws.forEach(function(p){document.querySelectorAll('[data-draw="'+p[0]+'"]').forEach(function(el){p[1](el);});});}
+window.__dashRun=run;
+var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,150);});
+dark.addEventListener('change',run);
+})();
+</script>
+<script>
+dash.calc('tally', {
+  inputs: ['findings'],
+  title: 'Running tally',
+  description: 'Counts of the findings by status and by kind.',
+  fn: (findings) => {
+    const count = (test) => findings.filter(test).length;
+    return [{
+      total: findings.length,
+      open: count((r) => r.status === 'open'),
+      resolved: count((r) => r.status === 'resolved'),
+      conflict: count((r) => r.kind === 'conflict'),
+      internal: count((r) => r.kind === 'internal'),
+      omission: count((r) => r.kind === 'omission')
+    }];
+  }
+});
+
+window.rolKind = {conflict: 'Law vs. City practice', internal: 'City documents disagree', omission: 'Missing public notice'};
+window.rolSafeUrl = (u) => typeof u === 'string' && /^https?:\/\//.test(u) ? u : null;
+window.rolList = (v) => {
+  if (Array.isArray(v)) return v;
+  if (typeof v === 'string') { try { const p = JSON.parse(v); return Array.isArray(p) ? p : []; } catch (e) { return []; } }
+  return [];
+};
+
+dash.draw('tally', (el) => {
+  const t = dash.data('tally');
+  el.textContent = t.status === 'ok' && t.data && t.data[0] ? String(t.data[0][el.dataset.field]) : '—';
+});
+
+dash.draw('rows', (tb) => {
+  const d = dash.data('findings');
+  tb.replaceChildren();
+  const msg = (text) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7; td.textContent = text; tr.append(td); tb.append(tr); };
+  if (d.status === 'loading') return msg('Loading the findings…');
+  if (d.status === 'error') return msg('The findings could not be loaded.');
+  if (d.status !== 'ok') return msg('—');
+  const rows = [...d.data].sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  if (!rows.length) return msg('No findings yet. New findings appear here as MuniMonitor records them.');
+  for (const r of rows) {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r.id;
+    const cell = (text, cls) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text ?? ''; tr.append(td); return td; };
+    cell(r.id, 'rol-id');
+    cell(r.department);
+    cell(window.rolKind[r.kind] || r.kind);
+    const t = cell('');
+    const a = document.createElement('a'); a.href = '#f-' + r.id; a.textContent = r.title; t.append(a);
+    cell(r.statute);
+    const s = cell('');
+    const chip = document.createElement('span'); chip.className = 'rol-chip'; chip.dataset.s = r.status; chip.textContent = r.status === 'open' ? 'Open' : r.status === 'resolved' ? 'Resolved' : (r.status || ''); s.append(chip);
+    cell(r.found_on, 'rol-date');
+    tb.append(tr);
+  }
+});
+
+dash.draw('cards', (box) => {
+  const d = dash.data('findings');
+  box.replaceChildren();
+  const note = (text) => { const p = document.createElement('p'); p.className = 'rol-note'; p.textContent = text; box.append(p); };
+  if (d.status === 'loading') return note('Loading the evidence…');
+  if (d.status === 'error') return note('The evidence could not be loaded.');
+  if (d.status !== 'ok') return note('—');
+  const rows = [...d.data].sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  if (!rows.length) return note('No findings yet.');
+  for (const r of rows) {
+    const art = document.createElement('article'); art.className = 'rol-card'; art.id = 'f-' + r.id;
+    const h = document.createElement('h3'); h.textContent = r.id + ' · ' + r.title; art.append(h);
+    const meta = document.createElement('div'); meta.className = 'rol-meta';
+    const chip = document.createElement('span'); chip.className = 'rol-chip'; chip.dataset.s = r.status; chip.textContent = r.status === 'open' ? 'Open' : 'Resolved'; meta.append(chip);
+    for (const bit of [r.department, window.rolKind[r.kind] || r.kind, r.statute, 'Affected: ' + (r.affected || ''), 'When: ' + (r.window || '')]) {
+      const s = document.createElement('span'); s.textContent = bit; meta.append(s);
+    }
+    art.append(meta);
+    const cons = document.createElement('p'); cons.className = 'rol-cons'; cons.textContent = r.consequence || ''; art.append(cons);
+    const ev = document.createElement('div'); ev.className = 'rol-ev';
+    for (const e of window.rolList(r.evidence)) {
+      const q = document.createElement('blockquote'); q.className = 'rol-q'; q.dataset.side = e.side || '';
+      const side = document.createElement('div'); side.className = 'rol-side'; side.textContent = e.side || ''; q.append(side);
+      const p = document.createElement('p'); p.textContent = e.is_quote === false ? e.quote : '“' + e.quote + '”'; q.append(p);
+      const c = document.createElement('cite');
+      const url = window.rolSafeUrl(e.url);
+      if (url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = e.source || url; c.append(a); }
+      else c.textContent = e.source || '';
+      q.append(c); ev.append(q);
+    }
+    art.append(ev);
+    const foot = document.createElement('p'); foot.className = 'rol-foot';
+    foot.textContent = ['How it was found: ' + (r.found_by || ''), r.also_seen || ''].filter(Boolean).join(' ');
+    art.append(foot);
+    box.append(art);
+  }
+});
+
+dash.draw('consistent', (box) => {
+  const d = dash.data('checks');
+  box.replaceChildren();
+  const note = (text) => { const p = document.createElement('p'); p.className = 'rol-note'; p.textContent = text; box.append(p); };
+  if (d.status === 'loading') return note('Loading the checks…');
+  if (d.status === 'error') return note('The checks could not be loaded.');
+  if (d.status !== 'ok') return note('—');
+  const rows = [...d.data].sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  if (!rows.length) return note('No checks recorded yet.');
+  for (const r of rows) {
+    const row = document.createElement('div'); row.className = 'rol-okrow'; row.id = 'c-' + r.id;
+    const mark = document.createElement('span'); mark.className = 'rol-okmark'; mark.textContent = 'Consistent'; row.append(mark);
+    const body = document.createElement('div');
+    const t = document.createElement('p'); t.textContent = (r.department || '') + ' · ' + (r.title || '') + ' (' + (r.statute || '') + ')'; body.append(t);
+    const res = document.createElement('p'); res.textContent = r.result || ''; body.append(res);
+    const q = document.createElement('p'); q.className = 'rol-okq';
+    const add = (label, text, url) => {
+      const u = window.rolSafeUrl(url);
+      const span = document.createElement('span'); span.textContent = label + ': “' + (text || '') + '” ';
+      q.append(span);
+      if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '(source)'; q.append(a); }
+      q.append(document.createTextNode(' '));
+    };
+    add(r.law_source || 'Law', r.law_quote, r.law_url);
+    add(r.city_source || 'City', r.city_quote, r.city_url);
+    body.append(q); row.append(body); box.append(row);
+  }
+});
+
+window.__dashRun();
+</script>
+</body></html>
