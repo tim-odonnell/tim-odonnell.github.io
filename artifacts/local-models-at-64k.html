@@ -380,6 +380,28 @@ td { font-family: var(--mono); font-size: .9rem; }
     </ul>
   </section>
 
+  <section>
+    <h2>Speed settings tried afterwards</h2>
+    <p class="lede">Quick tests on 2026-12-01 (Gemma E2B, 500-1000 token prompt, 48 tokens written, 2 runs each). Same laptop, AC + Balanced.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Setting</th><th>Reading</th><th>Writing</th><th>Extra RAM</th></tr></thead>
+      <tbody>
+        <tr><td>1 / 2 / 3 / 4 cores</td><td>23 / 41 / 53 / 60 t/s</td><td>4.3 / 7.1 / 8.7 / 9.6 t/s</td><td>-</td></tr>
+        <tr><td>E2B, repack on (4 cores)</td><td><b>101 t/s (+68%)</b></td><td><b>11.6 t/s (+21%)</b></td><td>+1.2 GB</td></tr>
+        <tr><td>Gemma 12B, repack on</td><td>3.5 to 5.9 t/s (+69%)</td><td>1.8 to 2.4 t/s (+33%)</td><td>+4.7 GB</td></tr>
+        <tr><td>Inkling 2 Mini, repack on</td><td>+3-4%</td><td>+3-4%</td><td>+2.5 GB, left off</td></tr>
+        <tr><td>Qwen3.6-35B IQ2_M, repack on</td><td>16.3 to 16.4 t/s</td><td>5.9 to 6.0 t/s</td><td>none, left off</td></tr>
+        <tr><td>E2B, n-gram speculation, text being copied</td><td>unchanged</td><td><b>11.0 to 16.5 t/s (+50%)</b></td><td>none</td></tr>
+        <tr><td>E2B, n-gram speculation, ordinary summary</td><td>unchanged</td><td>11.0 to 10.9-14.6 t/s (no loss)</td><td>none</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="notes" style="margin-top:12px">
+      <li>Writing speed grows with every core, so E2B is not limited by memory at 2 cores. Repack (re-ordering the weights for the CPU) helps most where the file uses 4-bit formats.</li>
+      <li>Repack together with memory-locking the model made the 12B run out of RAM once, so the 12B uses plain memory-mapping.</li>
+      <li>N-gram speculation guesses upcoming words from text already in the prompt. It costs no extra model and replaced the MTP drafter, which gave only 2-3%.</li>
+    </ul>
+  </section>
+
   <section class="notes">
     <h2>How to read this</h2>
     <ul>
