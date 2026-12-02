@@ -402,6 +402,30 @@ td { font-family: var(--mono); font-size: .9rem; }
     </ul>
   </section>
 
+  <section>
+    <h2>Hardware and settings changes, 2 Dec</h2>
+    <p class="lede">The chip was held at its 12 W power limit (2.67 GHz, 74&nbsp;&deg;C: power-limited, not hot), and the soldered LPDDR5 was set to 4000 MT/s although the N150 supports 4800. Both were raised. Same tests, AC power, Balanced profile.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Change</th><th>Before</th><th>After</th></tr></thead>
+      <tbody>
+        <tr><td>Power limit 12 W &rarr; 15 W on AC (boot service)</td><td>2.67 GHz, 12 W</td><td>2.90 GHz, ~14 W, 84&nbsp;&deg;C max</td></tr>
+        <tr><td>RAM 4000 &rarr; 4800 MT/s (BIOS unlock)</td><td>copy 27.9 GB/s</td><td><b>32.7 GB/s (+17%)</b></td></tr>
+        <tr><td>Gemma E2B writing, 1k summary (both changes)</td><td>11.0 t/s</td><td><b>12.4 t/s (+13%)</b></td></tr>
+        <tr><td>Inkling 2 Mini, 221-token prompt (both changes)</td><td>7.25 read / 3.79 write</td><td>7.5 read / <b>4.1 write (+8%)</b></td></tr>
+        <tr><td>Gemma 12B: n-gram instead of MTP drafter, copying text</td><td>3.2 t/s</td><td><b>3.9 t/s (+22%)</b></td></tr>
+        <tr><td>Flash attention forced on (E2B reading)</td><td>86 t/s</td><td><b>97 t/s (+12%)</b></td></tr>
+        <tr><td>KV cache q8_0 instead of f16 (E2B, 4k)</td><td>91 read</td><td>69 read &mdash; rejected</td></tr>
+        <tr><td>3 threads instead of 4</td><td>108 read</td><td>89 read &mdash; rejected</td></tr>
+        <tr><td>Batch 512 vs 2048 with an image</td><td>~7.5 t/s</td><td>no change</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="notes" style="margin-top:12px">
+      <li>Cooling would not help: under load the chip sat at its power limit at 74&nbsp;&deg;C, far from its 105&nbsp;&deg;C limit.</li>
+      <li>4800 MT/s is the N150's maximum; the memory chips are rated 6400. The change needs an unofficial BIOS unlock, so a full BIOS backup was taken first.</li>
+      <li>Power Saver halves every number on this page; all tests use AC power and the Balanced profile.</li>
+    </ul>
+  </section>
+
   <section class="notes">
     <h2>How to read this</h2>
     <ul>
